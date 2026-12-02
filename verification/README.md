@@ -40,6 +40,12 @@ The physical incoming families cover two mechanisms. One preceding query is meas
 
 The SLD implementation keeps support–kernel off-diagonal tangent components. A singular-state diagnostic checks this convention explicitly. The relative-entropy implementation checks that the numerator lies in the reference support before taking logarithms; it does not silently assign a finite value when that support condition fails.
 
+## Finite-shot sign decisions
+
+The [decision proof](../science/finite_shot_decisions.md) reduces the optimal two-call successes to finite sums of square roots. The verifier compares 20 unordered adaptive patterns and all 512 fixed assignment masks. For each square root it encloses the value between adjacent multiples of $`10^{-12}`$ using an integer square root. The maximizing patterns give identical radical lists after removing zeros and sorting. Every other interval upper bound lies below the maximum's lower bound.
+
+For $`\theta=0.2,0.5,0.9`$, the script separately builds the full 36-outcome distributions of the displayed causal and fixed protocols from the detector effects. Their total variation reproduces the two analytic optima and confirms a strict gap. Direct contraction of a Bell-pair input and transposed Pauli reference projectors recovers the two noise-sign laws. The script enumerates all noise-sign transcripts up to six calls and checks the majority-vote error, including ties. It also checks the mean-zero likelihood increment and the one-call Bhattacharyya lower bound for the three probe types in the two-call proof.
+
 ## Numerical tolerances
 
 The defaults are declared at the top of `run_all.py` and included in every result:
@@ -58,13 +64,13 @@ The eigenvalue cutoff is only a numerical convention. The analytical results use
 
 ## Saved reference result
 
-The committed [reference result](reference_results.json) was generated with Python `3.12.14` and NumPy `2.3.5` using:
+The committed [reference result](reference_results.json) was generated with Python `3.12.16` and NumPy `2.3.5` using:
 
 ```bash
 python verification/run_all.py --output verification/reference_results.json
 ```
 
-It reports a pass. The largest observed discrepancy in the exact SLD frontier was approximately $`7.11\times10^{-15}`$; the exact relative-entropy frontier differed by at most $`1.39\times10^{-15}`$. The explicitly measured erasure distribution differed by at most $`5.89\times10^{-15}`$. The adaptive cancellation discrepancy was at most $`1.67\times10^{-16}`$, and the physical-family finite-difference derivative discrepancy was at most $`2.68\times10^{-12}`$.
+It reports a pass. The largest discrepancies in the exact SLD and relative-entropy frontiers were approximately $`7.11\times10^{-15}`$ and $`1.39\times10^{-15}`$. The full-memory majority error agreed with the transcript calculation within $`4.45\times10^{-16}`$. The physical-family finite-difference derivative discrepancy was at most $`2.68\times10^{-12}`$.
 
 Different hardware or linear-algebra builds may change the final floating-point digits. Reproduction means that the checks pass within the declared tolerances, not that the JSON bytes match exactly. The saved JSON records the complete quantitative outcome and the semantic coverage counts.
 
@@ -78,6 +84,7 @@ The analytical foundations are:
 - [Attaining protocol](../science/attaining_protocol.md): arbitrary integer memory dimension, the transposed readout, and the exact erasure experiment.
 - [Relative entropy](../science/relative_entropy.md): the exact comparison with zero visibility.
 - [Adaptive calibration](../science/adaptive_calibration.md): global minimax estimation and testing consequences.
+- [Finite-shot decisions](../science/finite_shot_decisions.md): exact two-call causal gain, full-memory sign experiment, and the qubit exponent.
 - [Model](../science/model.md): retained-memory, delayed-label, and complete-record assumptions.
 
 The verifier concerns these mathematical detector models. It does not benchmark a physical device's gate noise, timing, detector imperfections beyond the specified visibility, or energetic costs.

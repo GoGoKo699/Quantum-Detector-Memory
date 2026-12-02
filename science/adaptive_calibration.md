@@ -299,6 +299,6 @@ A Pauli eigenstate, which attains the entropy frontier, gives total variation $`
 
 which is larger. Its one-call equal-prior discrimination error is therefore smaller. The erased-sign experiment does not dominate all other probe experiments in the Blackwell sense.
 
-The conclusions here are exact maximal relative entropy against zero, and matching global minimax and confidence-dependent query rates. They do not determine exact finite-$`N`$ risk or testing error. The comparison against zero also does not supply an exact adaptive Fisher-information frontier at general $`\theta`$ or local minimax constants on intervals excluding zero; the supported Fisher-information statements are given [separately](fisher_information.md).
+The [finite-shot decision theorem](finite_shot_decisions.md) separately optimizes the two-call sign test at known contrast magnitude. The conclusions here give exact maximal relative entropy against zero and matching global minimax and confidence-dependent query rates. The [Fisher-information account](fisher_information.md) gives the supported adaptive result at zero contrast.
 
 An expected stopping-time budget or a guarantee conditioned on uncharged postselection would be a different operational problem. The results above count every query and use the entire output experiment, with any abort included in the failure probability.

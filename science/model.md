@@ -92,6 +92,7 @@ The coefficient $`c_r`$ will become the probability that one use supplies an inf
 | Arbitrary adaptive uses, relative entropy against zero | $`\sup_{\mathsf A}D(\omega_\theta^{\mathsf A,N}\Vert\omega_0^{\mathsf A,N})=Nc_rh(\theta)`$ | [Adaptive calibration](adaptive_calibration.md) |
 | Arbitrary adaptive uses, Fisher information at zero | $`\sup_{\mathsf A}F_Q(\omega_\theta^{\mathsf A,N})\vert_{\theta=0}=Nc_r`$ | [Fisher information](fisher_information.md) |
 | A common attaining input and readout | Every integer $`r`$ admits an exact flagged-erasure coin with informative probability $`c_r`$ | [Attaining protocol](attaining_protocol.md) |
+| Sign testing at known contrast magnitude | Exact causal and fixed two-call optima for $`n=1,r=1`$, and exact all-budget error at $`r=d`$ | [Finite-shot decisions](finite_shot_decisions.md) |
 
 One-use inputs in the first two rows are parameter independent. Adaptive incoming states may depend on $`\theta`$ through previous queries, and the converse explicitly accounts for that dependence. An arbitrary final readout and unrestricted classical processing are included.
 
@@ -130,7 +131,7 @@ The [single-qubit example](single_parameter_counterexample.md) isolates the cons
 
 ## What exactness does and does not mean
 
-The information frontiers above are exact. The global finite-sample risk is bounded within universal constants. The erasure-coin experiment is a sufficient representation of the attaining construction; it does not dominate every other input for every decision loss. An explicit one-call counterexample appears in the [adaptive account](adaptive_calibration.md).
+The information frontiers above are exact. The global finite-sample estimation risk is bounded within universal constants. For particular testing losses other probes outperform the erasure-coin construction. The [one-call example](adaptive_calibration.md#finite-sample-scope) compares a nonzero contrast with zero. The [two-call result](finite_shot_decisions.md) compares positive and negative contrasts of known magnitude and optimizes both fixed and causal probe choices.
 
 No exact adaptive Fisher optimum at nonzero contrast, exact finite-sample minimax constant, or minimax law for every interval excluding zero is claimed. The detector effects are valid at the endpoints, but the finite Fisher formulas are stated only on the interior. Increasing memory beyond $`d`$ cannot beat the full-memory coefficient one.
 

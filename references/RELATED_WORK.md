@@ -173,6 +173,17 @@ The visible record states an exact asymptotic detection exponent for a thermal a
 
 **Access boundary:** the deposit description was accessible, but the linked PDF could not be extracted. No theorem-level exclusion beyond the visible scope is claimed. The listed file is `The_memory_cost_of_quantum_illumination_v2_1.pdf`; the record version is 1.0. This is a preprint deposit, not a journal publication.
 
+## Fixed-budget binary control
+
+<a id="nitinawarat2013"></a>
+### Nitinawarat, Atia and Veeravalli (2013)
+
+Sirin Nitinawarat, George K. Atia and Venugopal V. Veeravalli, **“Controlled Sensing for Multihypothesis Testing,”** *IEEE Transactions on Automatic Control* **58**, 2451–2464 (2013). [Publisher DOI](https://doi.org/10.1109/TAC.2013.2261188) · [Primary text](https://vvv.ece.illinois.edu/papers/journal/niti-atia-veer-tac-2013.pdf).
+
+Section II assumes a finite control alphabet and conditionally memoryless observations. Section III.A, Proposition 1, identifies the binary fixed-budget asymptotic exponent for causal and open-loop control with the best single-action Chernoff information. Repeating one Chernoff-optimal action attains it. The paper also relates its binary exponent result to Hayashi's channel-discrimination theorem.
+
+In the [contrast-sign test](../science/finite_shot_decisions.md), choosing a probe is a control and the delayed detector setting and sign are the observation. The continuous Bloch ball and exact two-call decision probabilities are specific to this problem. The proof obtains the asymptotic exponent for the full continuum and identifies a strict two-call causal improvement even though a fixed probe reaches the asymptotic exponent. In the [model of Frey, Collins and Gerlach](#frey2011) the estimator has access to a quantum channel output. The [measurement-characterization comparison with Das et al.](#das2026) concerns Fisher information. The fixed-budget sign test charges every destructive call and uses its full classical report.
+
 ## Scope of the comparison
 
 The exact detector evaluation is presented with its established ingredients: the local depolarizing metric, Pauli completeness, reverse-test relative-entropy bounds, and replacer amortization. Standard testing reductions and concentration bounds then yield the calibration rates. A search that found no identical detector theorem is not a proof that none exists; the two specific access gaps above remain explicit.
