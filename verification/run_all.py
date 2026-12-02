@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import math
 import platform
 from pathlib import Path
 
@@ -393,6 +394,112 @@ def check_two_query_protocols(checks: Checks, rng: np.random.Generator):
         checks.count("complete_two_query_adaptive_protocols")
 
 
+def check_radical_maximum(checks: Checks, name: str, candidates, target):
+    """Compare sums of square roots using integer upper and lower bounds."""
+    scale = 10**12
+
+    def lower(n):
+        return math.isqrt(n * scale**2)
+
+    target = sorted(target)
+    target_lower = sum(lower(n) for n in target)
+    found_target = False
+    for terms in candidates:
+        terms = sorted(n for n in terms if n)
+        if terms == target:
+            found_target = True
+        elif sum(lower(n) + 1 for n in terms) >= target_lower:
+            raise AssertionError(f"{name}: uncertified radical comparison {terms}")
+        checks.count(name)
+    if not found_target:
+        raise AssertionError(f"{name}: target pattern is absent")
+
+
+def check_sign_decisions(checks: Checks):
+    adaptive_candidates = (
+        (sum((3 - k) ** 2 for k in modes), *modes)
+        for modes in itertools.combinations_with_replacement(range(4), 3)
+    )
+    check_radical_maximum(checks, "adaptive_decision_patterns", adaptive_candidates, (8, 1, 1, 3))
+
+    fixed_candidates = []
+    for choices in itertools.product((0, 1), repeat=9):
+        matrix = np.array(choices).reshape(3, 3)
+        row_counts = matrix.sum(axis=1)
+        column_counts = (1 - matrix).sum(axis=0)
+        fixed_candidates.append((int(row_counts @ row_counts), int(column_counts @ column_counts)))
+    check_radical_maximum(checks, "fixed_decision_patterns", fixed_candidates, (9, 12))
+
+    _, paulis = pauli_family(1)
+    axis_probe = (1, 0, 0)
+    first_adaptive = np.array([1, 1, 0]) / np.sqrt(2)
+    diagonal_probe = np.ones(3) / np.sqrt(3)
+    bell = subset_state(2, np.arange(2))
+
+    for theta in (0.2, 0.5, 0.9):
+        tables = []
+        bell_sign_laws = []
+        for contrast in (theta, -theta):
+            operators, _ = effects(paulis, contrast)
+
+            def report_probabilities(bloch):
+                state = (np.eye(2) + np.einsum("i,iab->ab", bloch, paulis)) / 2
+                return apply_effects(operators, state, 2, 1)[:, 0, 0].real
+
+            axis = report_probabilities(axis_probe)
+            first = report_probabilities(first_adaptive)
+            diagonal = report_probabilities(diagonal_probe)
+            fixed_trace = np.outer(axis, diagonal)
+            adaptive_second = np.vstack([axis, axis, axis, axis, diagonal, diagonal])
+            adaptive_trace = first[:, None] * adaptive_second
+            checks.close("decision_transcript_normalization_error", [fixed_trace.sum(), adaptive_trace.sum()], 1.0)
+            tables.append((fixed_trace, adaptive_trace))
+
+            recovered = np.zeros(2)
+            output_blocks = apply_effects(operators, bell, 2, 2)
+            for index, block in enumerate(output_blocks):
+                pauli = paulis[index // 2]
+                reported_sign = (-1, 1)[index % 2]
+                for reference_sign in (-1, 1):
+                    projector = (np.eye(2) + reference_sign * pauli.T) / 2
+                    noise_sign = reported_sign * reference_sign
+                    recovered[(noise_sign + 1) // 2] += np.trace(projector @ block).real
+            checks.close("full_memory_noise_sign_error", recovered, [(1 - contrast) / 2, (1 + contrast) / 2])
+            bell_sign_laws.append(recovered)
+
+        fixed_tv, adaptive_tv = (
+            np.abs(plus - minus).sum() / 2 for plus, minus in zip(*tables)
+        )
+        checks.close("fixed_decision_tv_error", fixed_tv, theta * (3 + 2 * np.sqrt(3)) / 9)
+        checks.close("adaptive_decision_tv_error", adaptive_tv, theta * (2 * np.sqrt(2) + 2 + np.sqrt(3)) / 9)
+        if adaptive_tv <= fixed_tv:
+            raise AssertionError("The causal probe must improve two-call success")
+        checks.count("decision_contrasts")
+
+        for calls in range(1, 7):
+            transcript_likelihoods = [
+                [math.prod(law[s] for s in signs) for signs in itertools.product((0, 1), repeat=calls)]
+                for law in bell_sign_laws
+            ]
+            bayes_error = np.minimum(*transcript_likelihoods).sum() / 2
+            p = (1 + theta) / 2
+            majority_error = sum(
+                (1 if 2 * k < calls else 0.5) * math.comb(calls, k) * p**k * (1 - p) ** (calls - k)
+                for k in range(calls // 2 + 1)
+            )
+            checks.close("full_memory_majority_error", bayes_error, majority_error)
+            checks.count("full_memory_decision_horizons")
+
+        for bloch in (axis_probe, first_adaptive, diagonal_probe):
+            plus = (1 + theta * np.outer(bloch, [-1, 1])) / 6
+            minus = (1 - theta * np.outer(bloch, [-1, 1])) / 6
+            tilted = np.sqrt(plus * minus)
+            coefficient = tilted.sum()
+            checks.close("tilted_likelihood_mean_error", ((tilted / coefficient) * np.log(plus / minus)).sum(), 0.0)
+            checks.bounded("tilted_coefficient_lower_bound_excess", (2 + np.sqrt(1 - theta**2)) / 3, coefficient)
+            checks.count("tilted_decision_actions")
+
+
 def run_all():
     rng = np.random.default_rng(SEED)
     checks = Checks()
@@ -401,6 +508,7 @@ def run_all():
     check_transpose_and_qubit_caveat(checks)
     check_physical_incoming_families(checks, rng)
     check_two_query_protocols(checks, rng)
+    check_sign_decisions(checks)
     return {
         "status": "pass",
         "seed": SEED,

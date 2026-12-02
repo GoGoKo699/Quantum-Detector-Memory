@@ -350,21 +350,21 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 ### M29 — Prior work and loss-dependent limits
 
-**Central question:** What remains after inherited formulas and methods are credited?
+**Central question:** When does the first detector report change the best second probe?
 
-**Understanding target:** Compare the finite-contrast detector law with depolarizing probes and Pauli learning, then explain why exact FI and divergence do not establish all-loss dominance.
+**Understanding target:** Compute the one-call posterior decision rule and reproduce the two-call comparison at equal priors. Explain why the probe changes after a balanced or a biased first report.
 
-**Dependencies and story role:** M17, M23, M24, M28. Connect the stated mechanism to the eventual memory law.
+**Dependencies and story role:** M11, M17, M23, M24, M28. Apply the detector's statistical experiment to a fixed-budget decision.
 
-**Conceptual connection:** The balanced-qubit total-variation example separates a sound information optimum from an unsupported finite-sample optimum.
+**Conceptual connection:** A causal policy improves the two-call error, while a fixed eigenstate reaches the optimal long-budget exponent. Full memory reveals the detector noise signs directly.
 
-**Source pointers:** Watrous 3.1.1; 3.3.1; 5.2; [canonical scientific account](../science/interpretation.md).
+**Source pointers:** Watrous 3.1.1 and [worked decision](WATROUS_BRIDGE.md#bridge-6-take-a-second-shot). [Canonical scientific account](../science/finite_shot_decisions.md)
 
 ### M30 — The complete memory law
 
 **Central question:** What is the scientific conclusion, and which changes invalidate the comparison?
 
-**Understanding target:** Integrate the exact c_r frontiers, the global query rate, disclosure timing, charged coherent memory, implementation and remaining scope limits.
+**Understanding target:** Integrate the exact information frontiers, the global query rate and the finite-shot decision results. Compare them at the same disclosure timing and coherent-memory budget.
 
 **Dependencies and story role:** M21, M25, M26, M27, M29. Integrate the entire contribution and its boundaries.
 

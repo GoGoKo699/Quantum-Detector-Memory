@@ -140,7 +140,15 @@ With $`N`$ independent trials, $`\mathbb E Z=c_r\theta`$ and $`\mathbb E Z^2=c_r
 
 Clipping to a promised interval cannot increase squared error. The converse uses a different idea: accurate estimation at both zero and a small nonzero contrast would distinguish those hypotheses. Chapter 3 supplies the testing perspective; the local [Pinsker and two-point argument](../science/adaptive_calibration.md) combines it with the adaptive divergence bound. This yields matching minimax rates without assuming unbiasedness.
 
-On $`[-a,a]`$, with $`0<a<1`$, the minimax mean-square error lies between $`1/32`$ and $`1`$ times $`\min\{a^2,1/(Nc_r)\}`$. Uniform high-confidence accuracy adds the factor $`\log(1/\delta)`$ in the stated nontrivial regime. An exact Fisher formula is not, by itself, a proof of either global assertion.
+On $`[-a,a]`$, with $`0\lt a\lt1`$, the minimax mean-square error lies between $`1/32`$ and $`1`$ times $`\min\{a^2,1/(Nc_r)\}`$. Uniform high-confidence accuracy adds the factor $`\log(1/\delta)`$ in the stated nontrivial regime. An exact Fisher formula is not, by itself, a proof of either global assertion.
+
+## Bridge 6: take a second shot
+
+Watrous Section 3.1.1 connects equal-prior binary success to trace distance. For the detector with no retained reference, the two transcript states are diagonal, so this becomes total variation between two classical distributions. If the contrast is $`\pm\theta`$ with equal prior, prepare a qubit with Bloch vector $`(1,1,0)/\sqrt2`$ and consider the setting in the first report.
+
+When the first report names $`Z`$, its sign is equally likely under the two contrasts. The posterior stays balanced. A probe with coordinates $`(1,1,1)/\sqrt3`$ then gives the same nonzero visibility under every second setting, which is optimal for that posterior. When the first setting is $`X`$ or $`Y`$, the first sign makes the posterior bias magnitude $`\theta/\sqrt2`$. An eigenstate then gives the strongest possible contrast on one setting. On the other settings the first sign still determines the guess. The [one-call posterior formula](../science/finite_shot_decisions.md#posterior-recursion) explains both choices and the [two-call calculation](../science/finite_shot_decisions.md#matching-the-two-optima) compares them with every fixed two-probe design.
+
+With one retained qubit, measure the transposed Pauli on half of a Bell pair after the detector report. This recovers the ideal sign. Multiplying it by the reported sign gives the noise sign, from which the exact majority-vote error follows. Watrous supplies the discrimination and measurement language. The detector-specific proof supplies the physical noise-sign reduction.
 
 ## Integrate the scientific meaning
 

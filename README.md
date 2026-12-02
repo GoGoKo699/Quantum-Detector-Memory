@@ -27,6 +27,7 @@ For each integer $`r`$, one fixed input and a setting-conditioned reference meas
 | Is the frontier physically attainable? | Uniform entanglement over a computational subset; $`k`$ Bell pairs suffice when $`r=2^k`$ | [Construction and resources](science/attaining_protocol.md) |
 | Can coherent adaptive reuse improve distinguishability from zero? | Exact maximum relative entropy $`Nc_rh(\theta)`$ after $`N`$ calls | [Entropy](science/relative_entropy.md) and [adaptive calibration](science/adaptive_calibration.md) |
 | What is the global estimation cost? | Minimax mean-square error within a factor 32 of $`\min\{a^2,1/(Nc_r)\}`$ on $`[-a,a]`$ | [Finite-sample guarantees](science/adaptive_calibration.md) |
+| Can a first report improve the choice of a second probe? | Exact causal advantage for two-call contrast-sign testing with no retained qubit | [Finite-shot decisions](science/finite_shot_decisions.md) |
 | Can one scalar detector parameter benefit from an ancilla? | A six-outcome qubit detector has an exact factor-three Fisher advantage | [Qubit counterexample](science/single_parameter_counterexample.md) |
 
 Here $`h(\theta)=[(1+\theta)\log(1+\theta)+(1-\theta)\log(1-\theta)]/2`$ and logarithms are natural. The adaptive converses allow arbitrary parameter-independent controls, free classical history, mixed states, intermediate measurements and reference reuse.
@@ -40,6 +41,10 @@ N_\epsilon
 ```
 
 in the nontrivial small-error regime. Uniform high-confidence estimation adds a factor $`\log(1/\delta)`$; [explicit constants and ranges](science/adaptive_calibration.md) are provided.
+
+## Two calls can favor feedback
+
+For a qubit detector with equally likely contrasts $`+\theta`$ and $`-\theta`$, $`0\lt\theta\lt1`$, a causal choice of the second probe improves the best fixed two-call success probability by $`\theta(2\sqrt2-1-\sqrt3)/18`$ without retaining a qubit. Repeating a Pauli eigenstate reaches the optimal asymptotic error exponent. With a full retained reference, each call reveals one independent detector noise sign, and majority voting attains the exact error at any budget. See the [proof and probe choices](science/finite_shot_decisions.md).
 
 ## Read the science
 
@@ -76,7 +81,7 @@ The [verification guide](verification/README.md) documents the actual matrix che
 
 The setting is disclosed after preparation. Every accessible retained coherent register, future entangled probe and purification counts in $`r`$. Preparation and reference readout are trusted; detector calls are independent. Query budgets count failures and are worst-case budgets. The explicit powers-of-two implementation uses local gates and measurements; efficient arbitrary-$`r`$ encoding is not asserted.
 
-The exact adaptive Fisher optimum is established at zero contrast. Exact relative-entropy optimality does not imply exact optimality for every finite-sample testing loss, and the global minimax theorem concerns intervals containing zero. Returning the quantum probe or revealing the setting before preparation changes the resource model.
+The exact adaptive Fisher optimum concerns zero contrast. The global minimax theorem concerns intervals containing zero. The exact two-call no-reference result concerns a one-qubit detector and a known contrast magnitude. Returning the quantum probe or revealing the setting before preparation changes the resource model.
 
 ## Purpose and contact
 

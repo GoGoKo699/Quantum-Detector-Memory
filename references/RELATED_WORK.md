@@ -8,7 +8,7 @@ E_{P,s}(\theta)=\frac{I+s\theta P}{2(d^2-1)},\qquad d=2^n,
 
 where a fresh, uniformly random nonidentity Pauli label $`P`$ is disclosed only after the input is consumed. The device returns $`(P,s)`$; it does not return a quantum output or the individual local readout bits. Every coherent register retained across a call is included in the dimension bound $`r`$, while classical records are unrestricted.
 
-The results are an [exact one-use Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every integer $`r`$](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
+The results are an [exact one-use Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every allowed memory dimension](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
 
 ```math
 c_r=\frac{dr-1}{d^2-1}.
@@ -172,6 +172,17 @@ Zixuan He, **“The memory cost of quantum illumination,”** Zenodo preprint, v
 The visible record states an exact asymptotic detection exponent for a thermal attenuator versus a thermal replacer, with $`n`$ parallel uses, a mean photon budget, and strict total retained-register dimension $`\lfloor e^{nP}\rfloor`$. Its scope includes correlated mixed probes and collective measurements, under a phase-known, ideal-memory Stein criterion. Exact memory-dependent detection is therefore an existing theme; the destructive scalar detector and finite-$`N`$ adaptive criterion are different.
 
 **Access boundary:** the deposit description was accessible, but the linked PDF could not be extracted. No theorem-level exclusion beyond the visible scope is claimed. The listed file is `The_memory_cost_of_quantum_illumination_v2_1.pdf`; the record version is 1.0. This is a preprint deposit, not a journal publication.
+
+## Fixed-budget binary control
+
+<a id="nitinawarat2013"></a>
+### Nitinawarat, Atia and Veeravalli (2013)
+
+Sirin Nitinawarat, George K. Atia and Venugopal V. Veeravalli, **“Controlled Sensing for Multihypothesis Testing,”** *IEEE Transactions on Automatic Control* **58**, 2451–2464 (2013). [Publisher DOI](https://doi.org/10.1109/TAC.2013.2261188) · [Primary text](https://vvv.ece.illinois.edu/papers/journal/niti-atia-veer-tac-2013.pdf).
+
+Section II assumes a finite control alphabet and conditionally memoryless observations. Section III.A, Proposition 1, identifies the binary fixed-budget asymptotic exponent for causal and open-loop control with the best single-action Chernoff information. Repeating one Chernoff-optimal action attains it. The paper also relates its binary exponent result to Hayashi's channel-discrimination theorem.
+
+In the [contrast-sign test](../science/finite_shot_decisions.md), choosing a probe is a control and the delayed detector setting and sign are the observation. The continuous Bloch ball and exact two-call decision probabilities are specific to this problem. The proof obtains the asymptotic exponent for the full continuum and identifies a strict two-call causal improvement even though a fixed probe reaches the asymptotic exponent. In the [model of Frey, Collins and Gerlach](#frey2011) the estimator has access to a quantum channel output. The [measurement-characterization comparison with Das et al.](#das2026) concerns Fisher information. The fixed-budget sign test charges every destructive call and uses its full classical report.
 
 ## Scope of the comparison
 

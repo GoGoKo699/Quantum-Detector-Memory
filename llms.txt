@@ -19,6 +19,9 @@ Canonical files:
 - science/adaptive_calibration.md: inherited replacer amortization applied with
   the sharp memory coefficient, exact N-use KL, global MSE and high-confidence
   bounds, binary testing and a finite-N decision-optimality counterexample.
+- science/finite_shot_decisions.md: equal-prior sign test with known contrast
+  magnitude, exact two-call causal and fixed qubit optima with r=1, an exact
+  full-memory sign experiment, and the r=1 causal asymptotic exponent.
 - science/single_parameter_counterexample.md: six-outcome qubit model, factor-three
   Fisher advantage, transposed-Y readout, and precise minimax issue in the
   cited single-parameter no-ancilla claim.
@@ -44,6 +47,7 @@ Reader routes:
 - Study: worked example, then the Watrous bridge alongside the milestone map.
 - Story: model, attaining protocol, interpretation.
 - Proof: model, then the appropriate Fisher/entropy/adaptive page.
+- Fixed-budget binary decision: finite_shot_decisions and its verifier.
 - Counterexample: single_parameter_counterexample and its cited source version.
 - Reproduction: verification README, then run its documented command.
 - Attribution: RELATED_WORK before any novelty or priority statement.
@@ -61,6 +65,9 @@ Preserve these distinctions:
   Its parameter intervals contain zero. No local unbiasedness is required.
 - The erasure coin is equivalent to the constructed experiment, not a
   universal Blackwell dominator of all allowable inputs.
+- At r=d the full noise-sign experiment dominates all allowable protocols by
+  parameter-independent simulation of each call. The exact two-call
+  comparison at r=1 uses qubit probes and does not cover arbitrary n.
 - The retained observable is the transposed compression. Odd numbers of Y
   factors require the corresponding known sign correction.
 - General-r attainability does not promise an efficient encoder. r=2^k has an
