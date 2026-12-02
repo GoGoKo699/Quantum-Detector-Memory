@@ -100,7 +100,7 @@ Minimization over the squared components on the unit simplex gives $`b_*`$ by co
 
 To bound a causal policy, define the tilted conditional law $`q_v(i,s)=\sqrt{p_{+,v}(i,s)p_{-,v}(i,s)}/b(v)`$ at every branch. The conditional law is even in $`s`$. Under the resulting transcript law $`Q`$, the log-likelihood ratio $`L_N`$ is a martingale starting at zero. Set $`c_\theta=\tfrac12\log[(1+\theta)/(1-\theta)]`$. Orthogonality of martingale increments, each bounded in magnitude by $`2c_\theta`$, gives $`\mathbb E_Q|L_N|\le 2c_\theta\sqrt N`$.
 
-For each transcript, the smaller likelihood equals their geometric mean times $`e^{-|L_N|/2}`$. The geometric mean is the probability under $`Q`$ times the product of the branch coefficients. Hence optimal causal error $`P_N^{\mathrm{causal}}`$, with the same bound for each individual policy, satisfies
+For each transcript, the smaller likelihood equals their geometric mean times $`e^{-|L_N|/2}`$. The geometric mean is the probability under $`Q`$ times the product of the branch coefficients. This gives a lower bound for every causal policy. Combining it with the achievable upper bound gives the following bounds on the optimal causal error $`P_N^{\mathrm{causal}}`$.
 
 ```math
 \frac{b_*^N}{2}\exp\!\big[-c_\theta\sqrt N\big]
