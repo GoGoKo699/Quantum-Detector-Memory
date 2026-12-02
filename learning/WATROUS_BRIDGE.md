@@ -140,7 +140,7 @@ With $`N`$ independent trials, $`\mathbb E Z=c_r\theta`$ and $`\mathbb E Z^2=c_r
 
 Clipping to a promised interval cannot increase squared error. The converse uses a different idea: accurate estimation at both zero and a small nonzero contrast would distinguish those hypotheses. Chapter 3 supplies the testing perspective; the local [Pinsker and two-point argument](../science/adaptive_calibration.md) combines it with the adaptive divergence bound. This yields matching minimax rates without assuming unbiasedness.
 
-On $`[-a,a]`$, with $`0<a<1`$, the minimax mean-square error lies between $`1/32`$ and $`1`$ times $`\min\{a^2,1/(Nc_r)\}`$. Uniform high-confidence accuracy adds the factor $`\log(1/\delta)`$ in the stated nontrivial regime. An exact Fisher formula is not, by itself, a proof of either global assertion.
+On $`[-a,a]`$, with $`0\lt a\lt1`$, the minimax mean-square error lies between $`1/32`$ and $`1`$ times $`\min\{a^2,1/(Nc_r)\}`$. Uniform high-confidence accuracy adds the factor $`\log(1/\delta)`$ in the stated nontrivial regime. An exact Fisher formula is not, by itself, a proof of either global assertion.
 
 ## Bridge 6: take a second shot
 

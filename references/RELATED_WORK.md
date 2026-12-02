@@ -8,7 +8,7 @@ E_{P,s}(\theta)=\frac{I+s\theta P}{2(d^2-1)},\qquad d=2^n,
 
 where a fresh, uniformly random nonidentity Pauli label $`P`$ is disclosed only after the input is consumed. The device returns $`(P,s)`$; it does not return a quantum output or the individual local readout bits. Every coherent register retained across a call is included in the dimension bound $`r`$, while classical records are unrestricted.
 
-The results are an [exact one-use Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every integer $`r`$](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
+The results are an [exact one-use Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every allowed memory dimension](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
 
 ```math
 c_r=\frac{dr-1}{d^2-1}.
