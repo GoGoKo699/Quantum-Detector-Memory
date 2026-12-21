@@ -1,6 +1,6 @@
 # Related work
 
-The [detector model](../science/model.md) concerns a single unknown contrast in
+The [detector model](../science/model.md) begins with a single unknown common contrast in
 
 ```math
 E_{P,s}(\theta)=\frac{I+s\theta P}{2(d^2-1)},\qquad d=2^n,
@@ -8,26 +8,29 @@ E_{P,s}(\theta)=\frac{I+s\theta P}{2(d^2-1)},\qquad d=2^n,
 
 where a fresh, uniformly random nonidentity Pauli label $`P`$ is disclosed only after the input is consumed. The device returns $`(P,s)`$; it does not return a quantum output or the individual local readout bits. Every coherent register retained across a call is included in the dimension bound $`r`$, while classical records are unrestricted.
 
-The results are an [exact one-use Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every allowed memory dimension](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
+The [vector model](../science/vector_calibration.md) allows one independently unknown contrast for each disclosed setting without changing the physical interface.
+
+The results include an [exact one-use and adaptive Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every allowed memory dimension](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
 
 ```math
 c_r=\frac{dr-1}{d^2-1}.
 ```
 
-The comparisons below separate these detector-specific evaluations from established channel-estimation and discrimination methods. Source versions and access limits were checked on 30 October 2026. Citation keys match the anchors in this document and the entries in [references.bib](references.bib).
+The comparisons below separate these detector-specific evaluations from established channel-estimation and discrimination methods. Earlier source versions and access limits were checked on 30 October 2026; the channel-estimation and multiparameter measurement comparisons were refreshed on 21 December 2026. Citation keys match the anchors in this document and the entries in [references.bib](references.bib).
 
 ## Comparison of statistical models
 
 | Work | Unknown and accessible output | Resource or access restriction | Relationship to this detector |
 |---|---|---|---|
-| Present model | One common contrast; fresh delayed Pauli label and one bit | Entire retained coherent register has dimension at most $`r`$; arbitrary adaptive control | Exact $`c_r/(1-\theta^2)`$ one-use FI and exact $`Nc_rh(\theta)`$ adaptive divergence to zero |
+| Present model | Common or independent setting contrasts; fresh delayed Pauli label and one bit | Entire retained coherent register has dimension at most $`r`$; arbitrary adaptive control | Exact $`c_r/(1-\theta^2)`$ per-call adaptive FI, exact weighted vector-FI budget, and exact $`Nc_rh(\theta)`$ adaptive divergence to zero |
+| [Katariya–Wilde](#katariya2021), [Das et al.](#das2026) | General channel parameters or POVM characterization | General metrics and probing strategies | Root-SLD chain rule or measurement FI bounds, not the exact paired-sign adaptive budget |
 | [Frey–Collins–Gerlach](#frey2011) | Depolarizing contrast; quantum channel output | Entanglement of the input with a reference | Direct antecedent of the complete local Schmidt-coefficient form and the $`dr-1`$ numerator |
 | [Chen et al.](#chen2022), [Chen–Gong](#chengong2025), [Kim–Oh](#kimoh2026) | Pauli-channel eigenvalues; quantum channel output | Ancillas, adaptation, and concatenation vary by model | Exponential memory–sample tradeoffs are established; the learning targets and returned systems differ |
 | [Ion–Gessner](#ion2026) | Parameter encoded in a state; all local Pauli-shadow outcomes | Fixed randomized readout and entanglement within the sensed probe | Calibration response is presumed known; no retained-reference detector calibration law |
 | [Naikoo](#naikoo2026) | Parameter of a general quantum channel; quantum output | Ancilla dimension, expressed through input Schmidt rank | General rank-constrained FI framework; the comparison here uses the identifiable v1 manuscript |
 | [He](#he2026) | Thermal attenuator versus thermal replacer; quantum optical return | Parallel probes, energy budget, strict total retained-register dimension | Exact asymptotic memory-dependent detection is a prior theme; different output and operational criterion |
 
-Here $`h(\theta)=[(1+\theta)\ln(1+\theta)+(1-\theta)\ln(1-\theta)]/2`$. Exact divergence to zero does not establish exact adaptive FI at every nonzero contrast or optimality for every finite-sample decision loss; see [interpretation](../science/interpretation.md).
+Here $`h(\theta)=[(1+\theta)\ln(1+\theta)+(1-\theta)\ln(1-\theta)]/2`$. The additive adaptive SLD optimum at all interior contrasts follows from a separate operator-variance proof, not from divergence against zero alone. Neither guarantees optimality for every finite-sample decision loss; see [interpretation](../science/interpretation.md).
 
 ## Depolarizing metrology and the inherited local form
 
@@ -63,6 +66,16 @@ whereas $`F_d^{\mathrm{detector}}(\theta)/F_1^{\mathrm{detector}}(\theta)=d+1`$.
 
 ## Established tools used by the divergence and adaptive proofs
 
+<a id="katariya2021"></a>
+### Katariya and Wilde (2021)
+
+Vishal Katariya and Mark M. Wilde, **“Geometric distinguishability measures limit quantum channel estimation and discrimination,”** *Quantum Information Processing* **20**, 78 (2021). [Primary manuscript](https://arxiv.org/pdf/2004.10708), dated 2 March 2021; [arXiv record](https://arxiv.org/abs/2004.10708).
+
+Proposition 33, Eq. (5.187), proves the general chain rule for the square root of SLD Fisher information. The paper also treats RLD amortization. The root-SLD chain rule allows a quadratic rather than additive budget for the squared information when iterated. Our [variance calculation](../science/fisher_information.md#the-all-contrast-increment-by-operator-variance) uses the paired-sign Pauli detector effects to establish an additive bound on SLD information itself, with the evaluated coefficient $`c_r`$ under a retained-dimension constraint. This is a particular chain inequality, not a general SLD amortization collapse for arbitrary channels. [Katariya and Wilde, multiparameter RLD bound](#katariya2021rld) concerns a different quantum metric and general channel settings; its bound does not supply the exact SLD trace budget or simultaneous calibration construction here.
+
+<a id="katariya2021rld"></a>
+The companion article, **“RLD Fisher information bound for multiparameter estimation of quantum channels,”** *New Journal of Physics* **23** (2021), is available at its [publisher DOI](https://doi.org/10.1088/1367-2630/ac1186).
+
 <a id="matsumoto2010"></a>
 ### Matsumoto (2010)
 
@@ -93,7 +106,7 @@ Theorem 1, Eq. (12), gives a conditional collision-entropy equality for random m
 
 Aritra Das, Simon K. Yung, Lorcán O. Conlon, Özlem Erkılıç, Angus Walsh, Yong-Su Kim, Ping K. Lam, Syed M. Assad, and Jie Zhao, **“Precision bounds for characterising quantum measurements,”** *Nature Communications* **17**, 1821 (2026). [Publisher DOI](https://doi.org/10.1038/s41467-026-68529-7); [published full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12921330/); [arXiv:2512.20091v2](https://arxiv.org/html/2512.20091v2), revised 22 January 2026.
 
-The published Methods, “Probing strategies for detector estimation,” explicitly permits ancilla measurements conditioned on the detector outcome and invokes Supplementary Theorem 4 for a single-parameter no-advantage statement. The proof comparison uses arXiv v2, Supplement II.F, Theorem 4 and Corollary 1. The [six-outcome counterexample](../science/single_parameter_counterexample.md) concerns this ancillary assertion. It identifies a purity inference that does not survive minimization of linear objectives. It does not challenge every detector-QFI upper bound or the commuting examples.
+The published Methods, “Probing strategies for detector estimation,” explicitly permits ancilla measurements conditioned on the detector outcome and invokes Supplementary Theorem 4 for a single-parameter no-advantage statement. The proof comparison uses arXiv v2, Supplement II.F, Theorem 4 and Corollary 1. The [six-outcome counterexample](../science/single_parameter_counterexample.md) concerns this ancillary assertion. It identifies a purity inference that does not survive minimization of linear objectives. It does not challenge every detector-QFI upper bound or the commuting examples. The published multiparameter section, Eqs. (12)–(14), uses trace and spectral detector-QFI bounds for probing ensembles; the Methods discussion explicitly identifies the extent of multiparameter ancillary enhancement as needing further study. Our independent-contrast model is narrower than general detector tomography, but supplies an exact retained-dimension trace budget under arbitrary causal coherent reuse, together with matching global average-risk order. The established multiparameter Cramér–Rao machinery is not claimed as a contribution.
 
 <a id="dariano2004"></a>
 ### D’Ariano, Maccone, and Lo Presti (2004)
@@ -130,7 +143,7 @@ Concatenation can reduce ancillary and measurement requirements while the channe
 
 Minsoo Kim and Changhun Oh, **“On the fundamental resource for exponential advantage in quantum channel learning,”** *Nature Communications* **17**, 1822 (2026). [Publisher DOI](https://doi.org/10.1038/s41467-026-68532-y); [primary full text, arXiv:2507.11089v2](https://arxiv.org/html/2507.11089v2); [version record](https://arxiv.org/abs/2507.11089), revised 25 February 2026.
 
-Definition 1 permits classical adaptation of nonconcatenated channel experiments. Theorem 2, Eq. (6), and Supplement S3.4 give an all-eigenvalue lower bound $`\Omega(2^{n-k}/\epsilon^2)`$ at fixed confidence. Theorem 1 separates memory dimension from entanglement entropy. Supplement S3.1 samples a hidden Pauli spike once and reveals it after all measurements. Our setting instead chooses a fresh label on each call and has one unknown common contrast. Neither the generic exponent nor the importance of memory dimension is a new claim here.
+Definition 1 permits classical adaptation of nonconcatenated channel experiments. Theorem 2, Eq. (6), and Supplement S3.4 give an all-eigenvalue lower bound $`\Omega(2^{n-k}/\epsilon^2)`$ at fixed confidence. Theorem 1 separates memory dimension from entanglement entropy. Supplement S3.1 samples a hidden Pauli spike once and reveals it after all measurements. Our detector instead chooses a fresh label on each call; it has either one common contrast or independently unknown setting contrasts. Neither the generic exponent nor the importance of memory dimension is a new claim here.
 
 <a id="kwon2026"></a>
 ### Kwon, Lie, and Jiang (2026)

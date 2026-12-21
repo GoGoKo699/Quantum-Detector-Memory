@@ -300,29 +300,29 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 **Source pointers:** Watrous 2.2.1; 5.2.2–5.2.3; [canonical scientific account](../science/adaptive_calibration.md).
 
-### M25 — Adaptive Fisher information at zero
+### M25 — Adaptive Fisher information at every interior contrast
 
-**Central question:** Why do retained derivatives not evade the zero-point information cap?
+**Central question:** Why do retained derivatives not evade the additive information cap?
 
-**Understanding target:** Explain cancellation of sign-odd cross terms, full tangent support and addition of inherited classical Fisher information.
+**Understanding target:** Derive the paired-sign quadratic identity and operator-variance bound; recover the zero-point cancellation as a special case. Account for the full incoming tangent and inherited classical Fisher information.
 
 **Dependencies and story role:** M09, M14, M15, M24. Connect the stated mechanism to the eventual memory law.
 
-**Conceptual connection:** This is an exact zero-contrast adaptive result; it is not asserted at every nonzero contrast.
+**Conceptual connection:** Coherent reuse cannot raise the additive Fisher frontier at any interior contrast, although a different design can improve some finite-shot decisions.
 
 **Source pointers:** Watrous 1.1.3; 2.2.1; [canonical scientific account](../science/fisher_information.md).
 
-### M26 — Global squared-error risk
+### M26 — Global scalar and vector squared-error risk
 
 **Central question:** How do the construction and adaptive converse give a matching minimax law?
 
-**Understanding target:** Connect the unbiased estimator and its clipped version, the zero estimator and the two-point lower bound, including the small-data regime.
+**Understanding target:** Connect the unbiased estimator and its clipped version, the zero estimator and the two-point lower bound, including the small-data regime. Extend to the vector model by explaining the balanced Clifford experiment, weighted Fisher budget and entropy bound for a hypercube sign prior.
 
 **Dependencies and story role:** M11, M19, M24. Connect the stated mechanism to the eventual memory law.
 
-**Conceptual connection:** The factor-32 bounds concern all estimators on an interval containing zero, not only locally unbiased ones.
+**Conceptual connection:** The scalar factor-32 bounds and the sharp vector average-risk order concern all estimators, not only locally unbiased ones; independent unknown settings require a paid allocation of information.
 
-**Source pointers:** Watrous 1.2.2; 3.1.1; 5.2; [canonical scientific account](../science/adaptive_calibration.md).
+**Source pointers:** Watrous 1.2.2; 3.1.1; 5.2; [scalar account](../science/adaptive_calibration.md) and [vector account](../science/vector_calibration.md).
 
 ### M27 — High-confidence accuracy
 
@@ -364,7 +364,7 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 **Central question:** What is the scientific conclusion, and which changes invalidate the comparison?
 
-**Understanding target:** Integrate the exact information frontiers, the global query rate and the finite-shot decision results. Compare them at the same disclosure timing and coherent-memory budget.
+**Understanding target:** Integrate the exact information frontiers, the scalar and vector global query rates and the finite-shot decision results. Compare them at the same disclosure timing and coherent-memory budget.
 
 **Dependencies and story role:** M21, M25, M26, M27, M29. Integrate the entire contribution and its boundaries.
 

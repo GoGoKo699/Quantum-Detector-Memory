@@ -6,7 +6,7 @@ The detector destroys each probe before disclosing its measurement setting. Reta
 c_r=\frac{dr-1}{d^2-1}
 ```
 
-measures how often the [attaining protocol](attaining_protocol.md) recovers an informative sign. It also controls the exact one-use Fisher information, exact adaptive relative entropy against zero, and the global estimation rate.
+measures how often the [attaining protocol](attaining_protocol.md) recovers an informative sign. It also controls the exact one-use and adaptive Fisher information, exact adaptive relative entropy against zero, and global scalar and vector estimation rates.
 
 ## Dimension and information
 
@@ -16,7 +16,7 @@ measures how often the [attaining protocol](attaining_protocol.md) recovers an i
 | $`k`$ retained qubits, $`r=2^k`$ | $`(2^{n+k}-1)/(2^{2n}-1)`$ | $`(2^{2n}-1)/(2^{n+k}-1)`$ |
 | Full $`n`$-qubit reference, $`r=d`$ | $`1`$ | $`1`$ |
 
-The full-memory to no-memory one-use Fisher ratio is exactly $`d+1`$ for all $`|\theta|\lt1`$. Intermediate memory levels interpolate linearly in Hilbert-space dimension, with the identity-Pauli subtraction retained exactly. Each additional retained qubit approximately halves the query cost away from the saturation point.
+The full-memory to no-memory Fisher ratio at any fixed call budget is exactly $`d+1`$ for all $`|\theta|\lt1`$. Intermediate memory levels interpolate linearly in Hilbert-space dimension, with the identity-Pauli subtraction retained exactly. Each additional retained qubit approximately halves the query cost away from the saturation point.
 
 The formula concerns dimension available during a call. It does not price the creation of entanglement, storage time, reset work, control precision or classical computation. The powers-of-two construction does show that the information advantage needs only Bell-pair preparation, local Pauli measurements and classical parity processing.
 
@@ -63,9 +63,11 @@ A protocol may retain coherent information and prepare later probes using earlie
 
 The mechanism is the established replacer-channel amortization identity of [Wilde, Berta, Hirche and Kaur](../references/RELATED_WORK.md#wilde2020). At zero, the detector returns a uniform record while leaving the reference marginal intact. Separating its new distinguishability from the incoming reference distinguishability yields the per-call bound.
 
-The sharp coefficient is evaluated here for this detector and memory constraint. The general amortization method is inherited. Likewise, exponential memory–query tradeoffs already occur in Pauli learning, including the current [Kim–Oh](../references/RELATED_WORK.md#kimoh2026) result. Here the unknown is one shared scalar and a fresh measurement label is disclosed at each use; the task and available output differ.
+The sharp coefficient is evaluated here for this detector and memory constraint. The general amortization method is inherited. Likewise, exponential memory–query tradeoffs already occur in Pauli learning, including the current [Kim–Oh](../references/RELATED_WORK.md#kimoh2026) result. Here the model permits either one shared scalar or independently unknown contrasts, and a fresh measurement label is disclosed after each destructive use; the task and available output differ from Pauli-channel eigenvalue learning.
 
-The exact adaptive relative-entropy frontier does not imply that independent repetitions are optimal for every finite-sample loss. Nor does it determine the adaptive Fisher information at every nonzero contrast. The exact adaptive Fisher statement in this account is at zero. The global minimax statement is a rate result on intervals containing zero.
+A separate [operator-variance inequality](fisher_information.md#the-all-contrast-increment-by-operator-variance) proves the exact adaptive SLD Fisher optimum at every interior scalar contrast. Parameter-dependent incoming states cannot evade it. The exact Fisher and relative-entropy frontiers still do not imply that independent repetitions are optimal for every finite-shot decision loss.
+
+When contrasts differ by setting, the same inequality gives the exact normalized Fisher trace budget. Its coefficient $`c_r`$ plays a different allocation role: the experiment must spread its information across all $`M`$ unknowns. With balanced randomized probes the attainable average squared error requires order $`M/(c_r\epsilon^2)`$ calls at small root-mean-square error $`\epsilon`$. The [vector minimax law](vector_calibration.md) matches this order against arbitrary coherent reuse. It is a statement about the average per-coordinate loss on a cube, not every confidence or decision criterion.
 
 ## Assumptions with operational consequences
 
@@ -75,7 +77,7 @@ The exact adaptive relative-entropy frontier does not imply that independent rep
 
 **Trusted reference.** Noise in Bell preparation, memory storage or reference readout can reduce the achievable information. It is not absorbed into an unmodeled free calibration resource. The present theorem establishes an ideal information limit; it does not certify a laboratory advantage under unspecified noise.
 
-**Independent calls.** Correlated settings, drift, hidden device memory or an additional unknown noise parameter require a different statistical model. The proof does not turn a multivariate or nonstationary calibration problem into the single-scalar experiment.
+**Independent calls.** Correlated settings, drift, hidden device memory or an additional unknown noise parameter require a different statistical model. The vector theorem allows distinct stationary contrasts, but it does not learn label frequencies, correlations or drift.
 
 **Implementation and memory.** A uniform state on an arbitrary $`r`$-element computational subset proves attainability for every integer dimension. Its encoding complexity is not bounded here. The $`r=2^k`$ family has an explicit efficient local implementation and needs no QRAM.
 
@@ -83,6 +85,6 @@ The exact adaptive relative-entropy frontier does not imply that independent rep
 
 ## Scientific scope
 
-The combined result is an exactly solved destructive-detector calibration model: a constructive memory frontier, an exact adaptive divergence, a scalar minimax consequence and a transparent single-qubit counterexample to a proposed universal no-advantage principle. The [source account](../references/RELATED_WORK.md) credits the older identities, methods and related resource laws.
+The combined result is an exactly solved destructive-detector calibration model: a constructive memory frontier, exact additive adaptive Fisher information, an exact adaptive divergence to zero, matching scalar and vector minimax rates and a transparent single-qubit counterexample to a proposed universal no-advantage principle. The [source account](../references/RELATED_WORK.md) credits the older identities, methods and related resource laws.
 
 The [verification suite](../verification/README.md) checks matrix calculations, all-integer-r constructions, transpose conventions and finite statistical identities. Universal dimension, adaptive and asymptotic statements are established by the written proofs; finite numerical success is not a substitute for them.
