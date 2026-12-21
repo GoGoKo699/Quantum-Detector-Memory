@@ -1,7 +1,7 @@
 # Quantum Detector Memory
 
 The scientific question is how retained quantum memory changes calibration of
-one unknown contrast in a destructive random-Pauli detector. Its setting is
+one common contrast or multiple distinct contrasts in a destructive random-Pauli detector. Its setting is
 selected privately and disclosed only after the probe is consumed.
 
 Canonical files:
@@ -13,12 +13,16 @@ Canonical files:
   k-Bell-pair implementation with charged resources.
 - science/fisher_information.md: exact one-use SLD frontier; support conventions,
   pure/mixed bound, superoperator proof away from zero, pure-state equality
-  conditions and exact adaptive Fisher optimum at zero.
+  conditions and exact adaptive Fisher optimum at every interior contrast,
+  by an operator-variance chain inequality.
 - science/relative_entropy.md: sharp one-use Umegaki divergence versus zero,
   self-contained reverse-test inequality and compressed-Pauli calculation.
 - science/adaptive_calibration.md: inherited replacer amortization applied with
   the sharp memory coefficient, exact N-use KL, global MSE and high-confidence
   bounds, binary testing and a finite-N decision-optimality counterexample.
+- science/vector_calibration.md: independent setting contrasts, exact weighted
+  Fisher budget and balanced Clifford-randomized reference experiment, sharp
+  global average per-coordinate squared-error risk.
 - science/finite_shot_decisions.md: equal-prior sign test with known contrast
   magnitude, exact two-call causal and fixed qubit optima with r=1, an exact
   full-memory sign experiment, and the r=1 causal asymptotic exponent.
@@ -53,16 +57,19 @@ Reader routes:
 - Attribution: RELATED_WORK before any novelty or priority statement.
 
 Preserve these distinctions:
-- The unknown is one scalar theta; P is fresh each use, not a fixed hidden
-  unknown direction or a list of independently unknown Pauli eigenvalues.
+- The scalar model estimates common theta; the vector model estimates individual
+  contrasts theta_P. Neither has a fixed hidden unknown direction, and P is
+  fresh each use; the probe is consumed, not returned as a quantum-channel output.
 - All coherent systems outside the current probe count in r; classical history
   is free. Detector calls are independent and preparations/readout trusted.
 - Theta-independent controls can create parameter-dependent incoming states
   through earlier queries. The adaptive proof permits this dependence.
-- One-use FI is exact for every interior theta. Adaptive FI is exact at zero.
+- One-use and adaptive scalar FI are exact for every interior theta.
+  Vector FI has an exact weighted trace budget, with a balanced design attaining it.
   Adaptive KL against zero is exact for every finite N and interior theta.
 - The minimax risk is a rate with explicit bounds, not an exact finite-N risk.
-  Its parameter intervals contain zero. No local unbiasedness is required.
+  Its scalar intervals and vector cubes contain zero. No local unbiasedness is
+  required. Vector risk is average per-coordinate MSE; sup-norm logarithms remain open.
 - The erasure coin is equivalent to the constructed experiment, not a
   universal Blackwell dominator of all allowable inputs.
 - At r=d the full noise-sign experiment dominates all allowable protocols by

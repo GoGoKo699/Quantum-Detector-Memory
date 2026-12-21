@@ -6,7 +6,7 @@ The optimal probe stores correlations with the detector input in a retained quan
 c_r=\frac{dr-1}{d^2-1}.
 ```
 
-This page proves attainment of [T1](fisher_information.md#t1-exact-fisher-information-for-one-detector-use) for every integer $`1\leq r\leq d`$. It also gives the repeated experiment attaining [T2](fisher_information.md#t2-exact-adaptive-fisher-information-at-zero-visibility). The [model](model.md) fixes the order in which the label is revealed and the quantum-memory accounting.
+This page proves attainment of [T1](fisher_information.md#t1-exact-fisher-information-for-one-detector-use) for every integer $`1\leq r\leq d`$. It also gives the repeated experiment attaining [T2](fisher_information.md#t2-exact-adaptive-fisher-information). The [model](model.md) fixes the order in which the label is revealed and the quantum-memory accounting.
 
 ## Construction for arbitrary r
 
@@ -95,9 +95,11 @@ Its Fisher information is
 =\frac{c_r}{1-\theta^2},
 ```
 
-which attains T1. Independent repetition gives additive Fisher information, attaining T2 at zero. The same exact coin representation supplies the upper bounds in [adaptive calibration](adaptive_calibration.md).
+which attains T1. Independent repetition gives additive Fisher information, attaining T2 at every interior contrast. The same exact coin representation supplies the upper bounds in [adaptive calibration](adaptive_calibration.md).
 
 Statistical equivalence here concerns this specified construction. It does not mean that all permissible detector experiments are postprocessings of the erasure coin, and it does not claim exact optimality for every finite-sample testing loss.
+
+For independently unknown contrasts, randomizing this probe with a known Clifford balances the setting-specific informative probabilities to the same value for every Pauli. The [vector calibration proof](vector_calibration.md#attainment-with-randomized-reference-correlations) gives its recorded experiment and achievable information.
 
 ## The transpose and Y sign
 
@@ -186,4 +188,4 @@ The same access distinction applies to the timing of $`P`$: if it were announced
 
 ## Further reading
 
-The [Fisher page](fisher_information.md) proves that no input with the same retained dimension has greater one-use Fisher information and that adaptive reuse cannot exceed the additive zero-visibility limit. The [relative-entropy page](relative_entropy.md) establishes the global comparison with the zero-visibility detector, and [adaptive calibration](adaptive_calibration.md) turns it into minimax estimation and testing bounds. The [related-work discussion](../references/RELATED_WORK.md#frey2011) distinguishes the memory frontier from earlier demonstrations that entanglement can assist measurement estimation.
+The [Fisher page](fisher_information.md) proves that no input with the same retained dimension has greater one-use Fisher information and that adaptive reuse cannot exceed the additive limit at every interior visibility. The [relative-entropy page](relative_entropy.md) establishes the global comparison with the zero-visibility detector, and [adaptive calibration](adaptive_calibration.md) turns it into minimax estimation and testing bounds. The [related-work discussion](../references/RELATED_WORK.md#frey2011) distinguishes the memory frontier from earlier demonstrations that entanglement can assist measurement estimation.

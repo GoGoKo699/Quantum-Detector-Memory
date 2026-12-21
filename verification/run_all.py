@@ -500,6 +500,150 @@ def check_sign_decisions(checks: Checks):
             checks.count("tilted_decision_actions")
 
 
+def vector_effects(paulis, theta, direction):
+    m, d, _ = paulis.shape
+    _, signed = effects(paulis, 0.0)
+    coefficients = np.repeat(np.asarray(theta), 2)[:, None, None]
+    weights = np.repeat(np.asarray(direction), 2)[:, None, None]
+    return np.eye(d)[None] / (2 * m) + coefficients * signed, weights * signed
+
+
+def check_all_contrast_increments(checks, rng):
+    for n in (1, 2, 3):
+        d = 2**n
+        _, ps = pauli_family(n)
+        m = len(ps)
+        for r in range(1, d + 1):
+            for state in (pure_state(rng, d*r), mixed_state(rng, d*r)):
+                # A differentiable physical unitary trajectory; pure inputs
+                # deliberately include support-kernel tangents.
+                generator = mixed_state(rng, d*r) * (d*r)
+                tangent = -1j * (generator @ state - state @ generator)
+                marginal = memory_marginal(state, d, r)
+                moments = apply_effects(ps, state, d, r)
+                budget = np.array([sld(marginal, b)/m for b in moments])
+                checks.bounded("vector_fixed_input_budget_excess", budget.sum(), c_value(d,r))
+                incoming = sld(state, tangent)
+                for theta, u in ((np.full(m, 0.71), np.ones(m)),
+                                 (rng.uniform(-0.9, 0.9, m), rng.normal(size=m))):
+                    es, ds = vector_effects(ps, theta, u)
+                    out = apply_effects(es, state, d, r)
+                    dot = apply_effects(ds, state, d, r) + apply_effects(es, tangent, d, r)
+                    f = sum(sld(a,t) for a,t in zip(out,dot))
+                    checks.bounded("all_contrast_directional_increment_excess",
+                                   f-incoming, np.sum(budget*u*u/(1-theta*theta)))
+                    checks.count("all_contrast_physical_input_directions")
+                # Explicit variance decomposition on arbitrary Hermitian tests.
+                theta = rng.uniform(-0.9, 0.9, m)
+                es, _ = vector_effects(ps, theta, np.ones(m))
+                tests = [rng.normal(size=(m,r,r))+1j*rng.normal(size=(m,r,r)) for _ in range(2)]
+                aa, cc = [(x+x.conj().transpose(0,2,1))/2 for x in tests]
+                vs = np.stack([np.kron(np.eye(d), a)+t*np.kron(p,c)
+                               for a,c,t,p in zip(aa,cc,theta,ps)])
+                v = vs.mean(axis=0)
+                lhs = sum(np.kron(e, l@l) for j,e in enumerate(es)
+                          for l in [aa[j//2]+(-1,1)[j%2]*cc[j//2]])
+                residue = sum(np.kron(np.eye(d),(1-t*t)*(c@c)) for t,c in zip(theta,cc))/m
+                variance = sum((x-v)@(x-v) for x in vs)/m
+                checks.close("operator_variance_decomposition_error", lhs, v@v+variance+residue)
+                checks.bounded("operator_variance_psd_excess", -np.linalg.eigvalsh(variance)[0], 0.)
+                checks.count("operator_variance_identities")
+
+
+def check_nonzero_two_query_budgets(checks, rng):
+    for n,r in ((1,1),(1,2),(2,1),(2,3),(2,4)):
+        d = 2**n
+        _, ps = pauli_family(n)
+        m = len(ps)
+        initial = subset_state(d, np.arange(r))
+        units = [random_unitary(rng, d*r) for _ in range(3)]
+        fresh = np.diag([1.]+[0.]*(d-1))
+        for vector in (False, True):
+            theta = rng.uniform(-0.8,0.8,m) if vector else np.full(m,0.63)
+            total = 0.
+            directions = np.eye(m) if vector else [np.ones(m)]
+            for u in directions:
+                es,ds = vector_effects(ps,theta,u)
+                first, first_dot = (apply_effects(x,initial,d,r) for x in (es,ds))
+                f = trace = trace_dot = 0.
+                for j,(memory,memory_dot) in enumerate(zip(first,first_dot)):
+                    unitary = units[j%len(units)]
+                    state = unitary @ np.kron(fresh,memory) @ unitary.conj().T
+                    tangent = unitary @ np.kron(fresh,memory_dot) @ unitary.conj().T
+                    out = apply_effects(es,state,d,r)
+                    dot = apply_effects(ds,state,d,r)+apply_effects(es,tangent,d,r)
+                    f += sum(sld(a,t) for a,t in zip(out,dot))
+                    trace += np.trace(out,axis1=1,axis2=2).sum().real
+                    trace_dot += np.trace(dot,axis1=1,axis2=2).sum().real
+                checks.close("nonzero_two_query_trace_error",trace,1.)
+                checks.close("nonzero_two_query_derivative_trace_error",trace_dot,0.)
+                total += f * (np.sum((1-theta*theta)*u) if vector else 1-theta[0]**2)
+            checks.bounded("nonzero_two_query_weighted_budget_excess",total,2*c_value(d,r))
+            checks.count("complete_nonzero_two_query_vector_protocols" if vector
+                         else "complete_nonzero_two_query_scalar_protocols")
+
+
+def check_balanced_vector_experiment(checks, rng):
+    for n in (1,2,3):
+        d = 2**n
+        _, ps = pauli_family(n)
+        m = len(ps)
+        theta = rng.uniform(-0.85,0.85,m)
+        a = 0.38
+        alternative = a*rng.choice((-1.,1.),size=m)
+        for r in range(1,d+1):
+            c = c_value(d,r)
+            subset = ((3*np.arange(d)+1)%d)[:r]
+            state = subset_state(d,subset)
+            # Clifford transitivity permits exhaustive averaging over the
+            # conjugated Pauli (including both conjugation signs).
+            probs = np.zeros((m,3))
+            prob_dots = np.zeros_like(probs)
+            for p in ps:
+                for orientation in (-1,1):
+                    conjugated = orientation*p
+                    evals, basis = np.linalg.eigh(conjugated[np.ix_(subset,subset)].T)
+                    es, ds = vector_effects(np.repeat(conjugated[None],m,axis=0),
+                                           theta,np.ones(m))
+                    out = apply_effects(es,state,d,r).reshape(m,2,r,r)
+                    dot = apply_effects(ds,state,d,r).reshape(m,2,r,r)
+                    weights = np.einsum("ai,msab,bi->msi",basis.conj(),out,basis).real
+                    weight_dots = np.einsum("ai,msab,bi->msi",basis.conj(),dot,basis).real
+                    for sign_idx, sign in enumerate((-1,1)):
+                        for i,t in enumerate(np.rint(evals).astype(int)):
+                            col = 0 if t == 0 else (2 if sign*t == 1 else 1)
+                            probs[:,col] += weights[:,sign_idx,i]/(2*m)
+                            prob_dots[:,col] += weight_dots[:,sign_idx,i]/(2*m)
+            expected = np.stack([np.full(m,(1-c)/m), c*(1-theta)/(2*m),
+                                 c*(1+theta)/(2*m)],axis=1)
+            checks.close("balanced_vector_orbit_distribution_error",probs,expected)
+            checks.close("balanced_vector_erasure_derivative_error",prob_dots[:,0],0.)
+            fi = (prob_dots[:,1:]**2/probs[:,1:]).sum(axis=1)
+            checks.close("balanced_vector_fisher_error",fi,c/(m*(1-theta*theta)))
+            checks.close("balanced_vector_budget_attainment_error",np.sum((1-theta*theta)*fi),c)
+            checks.close("balanced_vector_score_mean_error",(m/c)*(probs[:,2]-probs[:,1]),theta)
+            checks.close("balanced_vector_score_second_moment_error",
+                         (m/c)**2*(probs[:,2]+probs[:,1]),m/c)
+            zero,_ = vector_effects(ps,np.zeros(m),np.zeros(m))
+            es,_ = vector_effects(ps,alternative,np.zeros(m))
+            for candidate in (state,pure_state(rng,d*r),mixed_state(rng,d*r)):
+                out = apply_effects(es,candidate,d,r)
+                reference = apply_effects(zero,candidate,d,r)
+                divergence = sum(relative_entropy(b,b0) for b,b0 in zip(out,reference))
+                checks.bounded("vector_equal_magnitude_entropy_excess",divergence,c*h(a))
+                if candidate is state:
+                    checks.close("vector_subset_entropy_attainment_error",divergence,c*h(a))
+                checks.count("vector_equal_magnitude_entropy_inputs")
+            checks.count("balanced_vector_orbit_families")
+    # Explicit numerical checks of the constants in the information-to-risk step.
+    binary_entropy_at_tenth = -0.1*math.log(0.1)-0.9*math.log(0.9)
+    if not binary_entropy_at_tenth < 0.75*math.log(2):
+        raise AssertionError("The sign-risk entropy constant is invalid")
+    for x in np.linspace(0.,0.5,101):
+        checks.bounded("biased_sign_entropy_quadratic_excess",h(x),x*x)
+        checks.count("sign_entropy_quadratic_grid_points")
+
+
 def run_all():
     rng = np.random.default_rng(SEED)
     checks = Checks()
@@ -509,6 +653,9 @@ def run_all():
     check_physical_incoming_families(checks, rng)
     check_two_query_protocols(checks, rng)
     check_sign_decisions(checks)
+    check_all_contrast_increments(checks, rng)
+    check_nonzero_two_query_budgets(checks, rng)
+    check_balanced_vector_experiment(checks, rng)
     return {
         "status": "pass",
         "seed": SEED,
