@@ -376,7 +376,7 @@ F_Q\!\left[\sum_h p_h(\theta)|h\rangle\langle h|
 +\sum_h p_h F_Q(\rho_h).
 ```
 
-Apply the all-contrast increment bound to each conditional input. The existing classical Fisher term is unchanged by the query, and the average new contribution is at most $`\sum_h p_hc_r/(1-\theta^2)=c_r/(1-\theta^2)`$. Parameter-independent preparation and postprocessing cannot increase the complete-output Fisher information. It starts at zero, so induction gives T2. Continuous classical histories obey the same proof with integrals under a common dominating measure. A strategy using fewer than $`N`$ calls can be padded with discarded calls without changing its original output.
+Apply the all-contrast increment bound to each conditional input. The existing classical Fisher term is unchanged by the query, and the average new contribution is at most $`\sum_{h} p_{h}c_r/(1-\theta^2)=c_r/(1-\theta^2)`$. Parameter-independent preparation and postprocessing cannot increase the complete-output Fisher information. It starts at zero, so induction gives T2. Continuous classical histories obey the same proof with integrals under a common dominating measure. A strategy using fewer than $`N`$ calls can be padded with discarded calls without changing its original output.
 
 ### Interior support and postselection
 

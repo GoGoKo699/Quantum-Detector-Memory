@@ -8,7 +8,7 @@ E_{P,s}(\theta)=\frac{I+s\theta P}{2(d^2-1)},\qquad d=2^n,
 
 where a fresh, uniformly random nonidentity Pauli label $`P`$ is disclosed only after the input is consumed. The device returns $`(P,s)`$; it does not return a quantum output or the individual local readout bits. Every coherent register retained across a call is included in the dimension bound $`r`$, while classical records are unrestricted.
 
-The [vector model](../science/vector_calibration.md) allows one independently unknown contrast for each disclosed setting without changing the physical interface.
+The [vector model](../science/vector_calibration.md) allows one independently unknown contrast for each disclosed setting. The [setting-rate extension](../science/setting_rates.md) permits known unequal frequencies with the same timing and destructive output.
 
 The results include an [exact one-use and adaptive Fisher frontier](../science/fisher_information.md), an [attaining probe and readout for every allowed memory dimension](../science/attaining_protocol.md), an [exact relative-entropy increment to the zero-contrast detector](../science/relative_entropy.md), and [adaptive global calibration bounds](../science/adaptive_calibration.md). Their coefficient is
 
@@ -186,6 +186,27 @@ The visible record states an exact asymptotic detection exponent for a thermal a
 
 **Access boundary:** the deposit description was accessible, but the linked PDF could not be extracted. No theorem-level exclusion beyond the visible scope is claimed. The listed file is `The_memory_cost_of_quantum_illumination_v2_1.pdf`; the record version is 1.0. This is a preprint deposit, not a journal publication.
 
+## Simultaneous confidence and setting geometry
+
+The [confidence converse](../science/vector_confidence.md#the-cost-of-removing-one-contrast) uses [Wilde et al., Lemma 38](#wilde2020) conditionally. When one contrast is removed, the second channel is a replacer at that one label. At other labels both incoming states undergo the same measurement. Summing directed comparisons under a common input history is what lets the dimension bound control a simultaneous probability of error. Local precision bounds for [measurement characterization](#das2026) do not imply such a probability bound for possibly biased estimators.
+
+<a id="chengongye2024"></a>
+### Chen, Gong and Ye (2024)
+
+Sitan Chen, Weiyuan Gong and Qi Ye, **“Optimal tradeoffs for estimating Pauli observables,”** [arXiv:2404.19105v2](https://arxiv.org/abs/2404.19105v2), [primary PDF](https://arxiv.org/pdf/2404.19105v2). Their Pauli shadow tomography problem starts with copies of one unknown state. Theorem 4 and Section 7.2 connect Clifford measurements to the anticommutation graph of a set of observables. This is an important precedent for the role of the chosen subset. Here the state is prepared by the experimenter and the unknowns are unrelated contrasts in detector effects. The detector selects the observable under a fixed law. The [two rare families](../science/setting_rates.md) compare assignments of that law, allowing arbitrary quantum controls under a retained-dimension cap.
+
+<a id="malloynowak2014"></a>
+### Malloy and Nowak (2014 preprint revision)
+
+Matthew L. Malloy and Robert Nowak, **“Sequential Testing for Sparse Recovery,”** [arXiv:1212.1801v2](https://arxiv.org/abs/1212.1801v2), [primary PDF](https://arxiv.org/pdf/1212.1801v2). Theorem 1 gives a finite lower bound for uniform coordinate-wise sequential support recovery. It illustrates why controlling any support error can cost a logarithmic factor. Here the estimator may process the entire record together, and the probe and retained memory constrain information across many possible labels.
+
+<a id="gulixu2025"></a>
+### Gu, Li and Xu (2025)
+
+Yuzhou Gu, Xin Li and Yinzhan Xu, **“Tight Bounds for Noisy Computation of High-Influence Functions, Connectivity, and Threshold,”** [arXiv:2502.04632v2](https://arxiv.org/abs/2502.04632v2), [primary PDF](https://arxiv.org/pdf/2502.04632v2). Theorem 1.3 determines the leading expected query cost of a noisy threshold decision for vanishing error. A classical query selects a bit that is independently flipped. The detector instead consumes a quantum probe before revealing a randomly selected setting. The simultaneous theorem here concerns a hard budget and independent unknown real contrasts.
+
+Related access models include [Pauli Learning Memory Thresholds](https://github.com/GoGoKo699/Pauli-Learning-Memory-Thresholds/blob/3db23786e51112814b41bf0dc06a515bd418cfeb/science/model.md), which returns a Pauli channel output and permits a late coefficient request, and [Quantum Learning Batch Threshold](https://github.com/GoGoKo699/Quantum-Learning-Batch-Threshold/blob/d4c34062f0d5996bf39403a08b418541778f7fec/science/model.md), where source markers refer to one fixed hidden word. Neither interface gives the independent cube of destructive measurements used here.
+
 ## Fixed-budget binary control
 
 <a id="nitinawarat2013"></a>
@@ -199,6 +220,6 @@ In the [contrast-sign test](../science/finite_shot_decisions.md), choosing a pro
 
 ## Scope of the comparison
 
-The exact detector evaluation is presented with its established ingredients: the local depolarizing metric, Pauli completeness, reverse-test relative-entropy bounds, and replacer amortization. Standard testing reductions and concentration bounds then yield the calibration rates. A search that found no identical detector theorem is not a proof that none exists; the two specific access gaps above remain explicit.
+The exact detector evaluation is presented with its established ingredients: the local depolarizing metric, Pauli completeness, reverse-test relative-entropy bounds, and replacer amortization. The simultaneous calibration law combines directed comparisons with a common input budget and standard concentration bounds. A search that found no identical detector theorem is not a proof that none exists; the two specific access gaps above remain explicit.
 
 The delayed setting, destructive output, coherent-memory accounting, and query budget define the statistical problem. Revealing $`P`$ before probe preparation permits an eigenstate probe and removes the memory obstruction. Returning additional local bits or permitting hidden retained quantum registers changes the experiment. These distinctions are developed in [model.md](../science/model.md) and [interpretation.md](../science/interpretation.md).

@@ -34,7 +34,7 @@ D(\rho\Vert\sigma)
 =\mathrm{Tr}[\rho(\ln\rho-\ln\sigma)].
 ```
 
-When an entropic quantity in the anchor is expressed using base-two logarithms, multiply it by $`\ln2`$ to obtain this convention. It is finite only when the numerator's support is contained in the denominator's support. The classical convention is $`D(p\Vert q)=\sum_xp_x\ln(p_x/q_x)`$. Total variation is half the classical one-norm; quantum trace distance is half the trace norm. These factors matter in the testing proof.
+When an entropic quantity in the anchor is expressed using base-two logarithms, multiply it by $`\ln2`$ to obtain this convention. It is finite only when the numerator's support is contained in the denominator's support. The classical convention is $`D(p\Vert q)=\sum_{x}p_x\ln(p_x/q_x)`$. Total variation is half the classical one-norm; quantum trace distance is half the trace norm. These factors matter in the testing proof.
 
 ## Bridge 1: a POVM is the complete accessible interface
 
@@ -147,6 +147,20 @@ On $`[-a,a]`$, with $`0\lt a\lt1`$, the minimax mean-square error lies between $
 The same input Fisher functional gives an all-contrast chain bound. In the output variational formula, group the two test operators for each setting as $`A_P+sC_P`$. The input-side mean test operator is $`V=\mathbb E_P V_P`$, where $`V_P=I\otimes A_P+\theta_P P\otimes C_P`$. The quadratic cost exceeds $`V^2`$ by the operator variance and by $`\mathbb E_P(1-\theta_P^2)I\otimes C_P^2`$. The nonnegative variance is what prevents an inherited parameter-dependent input from creating an extra Fisher increment. With one common contrast this yields exactly $`Nc_r/(1-\theta^2)`$ after $`N`$ calls. The same directional argument yields [the vector budget](../science/vector_calibration.md#information-budget-for-coherent-adaptive-reuse).
 
 For a one-qubit probe and no memory, randomly select one of the three Pauli eigenbases before the detector acts. The informative setting matches with probability $`1/3`$, and the probability of an informative sign for any individual setting is $`1/9`$. A Bell pair instead makes every setting informative. For larger probes, a known random Clifford balances the computational-subset probe in precisely this way, attaining the normalized Fisher trace budget. For a fixed coordinate, the score is zero unless a useful sign for that label occurs; multiplying the sign by $`M/c_r`$ makes the unconditional score unbiased. This accounts for all trials. A uniform random sign prior in the vector model then turns the divergence against zero into a bound on how many independent coordinate signs can be learned, yielding the sharp average squared-error order. Watrous supplies the entropy and classical-record perspective; the [vector proof](../science/vector_calibration.md) supplies the detector-specific arguments.
+
+### Protect every setting
+
+Suppose three settings have separate unknown contrasts. Imagine each is either zero or $`3\epsilon`$. If every error is at most $`\epsilon`$, thresholding at $`3\epsilon/2`$ recovers the set of nonzero coordinates. Take the source with active set $`\{X,Y\}`$. Comparing it with $`\{X\}`$ removes the contrast on $`Y`$. Comparing it with $`\{Y\}`$ removes the contrast on $`X`$. Both comparisons use the same probe under $`\{X,Y\}`$, even if earlier reports influenced how we prepared it.
+
+Now stand at the source $`\{X\}`$. Decoding $`\{X,Y\}`$ and decoding $`\{X,Z\}`$ are mutually exclusive mistakes. They share a combined probability of at most $`\delta`$. In a larger family there are many more such mistakes competing for the same allowance. The [confidence theorem](../science/vector_confidence.md#why-confidence-costs-a-logarithm) combines the two observations. Watrous [Chapter 5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf), Corollary 5.33 and Theorem 5.35, supplies joint convexity and data processing for relative entropy. The directed comparisons and the detector's common memory budget supply the logarithmic price.
+
+For a physical example take a two-qubit probe with fifteen possible settings. Give three of them a small probability $`\beta`$ each and split the remaining mass equally over the other twelve.
+
+- If the rare settings are $`ZI,IZ,ZZ`$, the state $`|00\rangle`$ is a positive eigenstate for all three. Every rare sign is useful.
+- If the rare settings are $`XI,YI,ZI`$, their action is confined to the first qubit. With no reference, its Bloch coordinates have squared sum at most one, even if the two input qubits are entangled. Choosing a random Pauli eigenbasis makes one third of the visits to each rare label informative.
+- Retain a qubit entangled with the first input qubit. Measure the transposed disclosed Pauli on the reference. The ideal sign can now be recovered for every rare label.
+
+These are useful fractions for concrete probes. The [two-rate proof](../science/setting_rates.md) turns the corresponding information budgets into a bound on **all** adaptive procedures. It also accounts for every common label and every call spent waiting for a rare one.
 
 ## Bridge 6: take a second shot
 

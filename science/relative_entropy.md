@@ -87,7 +87,7 @@ D(A\Vert B)\leq
 
 The right side is the Belavkin–Staszewski, or maximal $`x\log x`$, relative entropy. Equality holds when $`A`$ and $`B`$ commute.
 
-**Proof.** Diagonalize $`X=\sum_jx_j|j\rangle\langle j|`$ and put
+**Proof.** Diagonalize $`X=\sum_{j}x_j|j\rangle\langle j|`$ and put
 
 ```math
 q_j=\langle j|B|j\rangle,
@@ -191,13 +191,13 @@ D(\tau_\theta(\psi)\Vert\tau_0(\psi))
 
 ## Mixed inputs and equality
 
-Take a pure-state decomposition $`\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|`$ within the original $`d\times r`$ space. Add a classical flag $`j`$ to both output mixtures and then discard it. Data processing gives
+Take a pure-state decomposition $`\rho=\sum_{j}p_j|\psi_j\rangle\langle\psi_j|`$ within the original $`d\times r`$ space. Add a classical flag $`j`$ to both output mixtures and then discard it. Data processing gives
 
 ```math
 \begin{aligned}
 D(\tau_\theta(\rho)\Vert\tau_0(\rho))
 &\leq
-\sum_jp_j
+\sum_{j}p_j
 D(\tau_\theta(\psi_j)\Vert\tau_0(\psi_j))\\
 &\leq c_rh(\theta).
 \end{aligned}

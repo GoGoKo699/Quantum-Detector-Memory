@@ -67,7 +67,13 @@ The sharp coefficient is evaluated here for this detector and memory constraint.
 
 A separate [operator-variance inequality](fisher_information.md#the-all-contrast-increment-by-operator-variance) proves the exact adaptive SLD Fisher optimum at every interior scalar contrast. Parameter-dependent incoming states cannot evade it. The exact Fisher and relative-entropy frontiers still do not imply that independent repetitions are optimal for every finite-shot decision loss.
 
-When contrasts differ by setting, the same inequality gives the exact normalized Fisher trace budget. Its coefficient $`c_r`$ plays a different allocation role: the experiment must spread its information across all $`M`$ unknowns. With balanced randomized probes the attainable average squared error requires order $`M/(c_r\epsilon^2)`$ calls at small root-mean-square error $`\epsilon`$. The [vector minimax law](vector_calibration.md) matches this order against arbitrary coherent reuse. It is a statement about the average per-coordinate loss on a cube, not every confidence or decision criterion.
+When contrasts differ by setting, the same inequality gives the exact normalized Fisher trace budget. Its coefficient $`c_r`$ plays a different allocation role: the experiment must spread its information across all $`M`$ unknowns. With balanced randomized probes the attainable average squared error requires order $`M/(c_r\epsilon^2)`$ calls at small root-mean-square error $`\epsilon`$. The [vector minimax law](vector_calibration.md) matches this order against arbitrary coherent reuse.
+
+## When the last setting controls the cost
+
+A single inaccurate setting contributes only one term to the average loss. It can invalidate the whole calibration if the next experiment needs that setting. The [simultaneous guarantee](vector_confidence.md) multiplies the query order by $`\log(M/\delta)`$ for uniform labels. To see the obstruction, consider the many ways a single contrast could be absent. Every comparator that removes a different contrast draws on the same incoming probe. At the other end of the comparison, many wrong decisions share one failure allowance. The logarithm comes from these competing decisions.
+
+When some settings are rare, a known common eigenstate can make each rare visit useful. A full family of incompatible settings on half the probe instead requires a reference of the corresponding dimension to reach that same useful fraction. The [two assignments](setting_rates.md) have identical label frequencies. Their comparison isolates the role of the observables acting on the probe, even with all classical records available.
 
 ## Assumptions with operational consequences
 
@@ -85,6 +91,6 @@ When contrasts differ by setting, the same inequality gives the exact normalized
 
 ## Scientific scope
 
-The combined result is an exactly solved destructive-detector calibration model: a constructive memory frontier, exact additive adaptive Fisher information, an exact adaptive divergence to zero, matching scalar and vector minimax rates and a transparent single-qubit counterexample to a proposed universal no-advantage principle. The [source account](../references/RELATED_WORK.md) credits the older identities, methods and related resource laws.
+The exact information frontiers and matching estimation rates apply to the stated destructive-detector interfaces. The single-qubit counterexample concerns a specific universal no-advantage claim. General nonuniform rates at intermediate memory dimensions remain open. The [source account](../references/RELATED_WORK.md) credits the older identities, methods and related resource laws.
 
 The [verification suite](../verification/README.md) checks matrix calculations, all-integer-r constructions, transpose conventions and finite statistical identities. Universal dimension, adaptive and asymptotic statements are established by the written proofs; finite numerical success is not a substitute for them.

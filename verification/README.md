@@ -37,6 +37,9 @@ The deterministic random seed is `20261030`. The script imports only NumPy and t
 | All-contrast adaptive SLD increment | 56 physical directions through random pure and mixed inputs, including support–kernel tangents; direct output SLD information is compared to the input-dependent directional budget. 28 independent Hermitian test choices verify the operator-variance decomposition. |
 | Nonzero complete adaptive experiments | Five scalar and five vector two-call experiments, retaining every history and its tangent; scalar and weighted vector Fisher budgets are checked at nonzero contrasts. |
 | Balanced vector calibration | Every allowed memory size in dimensions 2, 4 and 8; exhaust the signed Pauli conjugation orbit, apply detector effects, and measure each compressed eigenspace. Check the probability law, Fisher budget, estimator moments and the equal-magnitude vector KL bound. |
+| Directed contrast comparisons | All 36 transcripts of a qubit feedback example. In the two-qubit model, 36 directed comparisons and 18 sums with quantum memory kept through the final readout. |
+| Rare settings | 24 inputs on two and four qubits across both assignments, including a three-dimensional reference and probes correlated with spectator qubits. |
+| General probe designs | Three coordinate means and squared weights under unequal rates with two mixed qubit preparations. |
 | Finite-sample decision caveat | Direct qubit total-variation distances reproduce a case in which the Fisher-optimal erasure experiment is not optimal for a particular one-call test. |
 
 The physical incoming families cover two mechanisms. One preceding query is measured and used to choose a prepared joint state, then its classical result is discarded. In the other, a recorded outcome of an entangled preceding query leaves a parameter-dependent retained state, which is combined with a fresh probe by a fixed unitary. The latter family's derivative is also checked by a central finite difference. Conditioning is used only to check the local increment identity; the separate complete two-query calculations retain every branch and its probability.
@@ -48,6 +51,14 @@ The SLD implementation keeps support–kernel off-diagonal tangent components. A
 The new increment tests include a differentiable unitary trajectory for a rank-one input, so the SLD comparison does not discard support–kernel tangents. The arbitrary Hermitian block tests compare an explicit sum of Kronecker products against the operator variance identity, including the anticommutator. The complete vector experiments compute each coordinate derivative of the two-query output and sum the respective diagonal SLD entries with the specified weights.
 
 For the balanced experiment, transitivity replaces enumeration of full Clifford circuits by the exact average over their signed Pauli conjugation orbit for each setting. The verifier builds the corresponding detector effects and tangents and obtains measured signs by matrix contraction and eigenspace readout. The vector equal-magnitude alternatives are compared to zero using pure subset, generic pure, and mixed inputs. The scalar entropy bound and the binary entropy threshold used in the global risk converse are checked at finite points; the proof, not this numerical grid, establishes the universal minimax rate.
+
+## Simultaneous confidence and rare settings
+
+The [directed comparison](../science/vector_confidence.md#different-incoming-states-in-an-adaptive-comparison) uses one shared source for all deletions. A qubit test prepares a positive $`Z`$ eigenstate first, then a positive $`X`$ or $`Y`$ eigenstate according to whether the first detector sign was positive or negative. With uniform settings and $`\theta_X=\theta_Z=1/2`$, $`\theta_Y=0`$, the first sign is positive with probability $`7/12`$. Directly enumerating the two-call law gives divergences $`h(1/2)/3`$ for removing $`Z`$ and $`7h(1/2)/36`$ for removing $`X`$.
+
+The two-qubit test assigns probability $`1/225`$ to each of three rare settings and splits the remainder over the other twelve. For each of the [two assignments](../science/setting_rates.md) and each retained dimension 1, 2 or 3, it propagates the full density matrix through two calls. The first outcome selects a control unitary on the reference and next probe. The calculation keeps all 900 classical branches with their subnormalized final memory states. It compares every pair of active rare labels with each of its two single-coordinate deletions, checking both the individual divergences and the outgoing sum.
+
+The rare-probe test builds the **conditional** two-sign effects for every rare label, without replacing the idle input qubits by a smaller model. It checks the divergence sum on a specialized input and a generic mixed state for each assignment, using reference budgets up to the dimension of half the probe. The specialized inputs saturate the respective sums. Uniform allocation within the active Pauli family uses the balanced-orbit construction checked separately above. The arbitrary-rate test checks the numerator and denominator moments of the weighted estimator directly from the setting and sign probabilities. No finite simulation is used to extrapolate a confidence tail.
 
 ## Finite-shot sign decisions
 
@@ -81,7 +92,7 @@ python verification/run_all.py --output verification/reference_results.json
 
 It reports a pass. The largest discrepancies in the original exact SLD and relative-entropy frontiers were approximately $`7.11\times10^{-15}`$ and $`1.39\times10^{-15}`$. The full-memory majority error agreed with the transcript calculation within $`4.45\times10^{-16}`$. The physical-family finite-difference derivative discrepancy was at most $`2.68\times10^{-12}`$.
 
-Different hardware or linear-algebra builds may change the final floating-point digits. Reproduction means that the checks pass within the declared tolerances, not that the JSON bytes match exactly. The saved JSON records the complete quantitative outcome and the semantic coverage counts, including the new directional increment, operator variance, complete nonzero adaptive, balanced vector and equal-magnitude divergence checks.
+Different hardware or linear-algebra builds may change the final floating-point digits. Reproduction means that the checks pass within the declared tolerances, not that the JSON bytes match exactly. The saved JSON records the complete quantitative outcome and the semantic coverage counts, including the directed comparisons, specialized probe divergences and design moments.
 
 ## What these checks do not establish
 
@@ -94,6 +105,7 @@ The analytical foundations are:
 - [Relative entropy](../science/relative_entropy.md): the exact comparison with zero visibility.
 - [Adaptive calibration](../science/adaptive_calibration.md): global minimax estimation and testing consequences.
 - [Vector calibration](../science/vector_calibration.md): exact weighted Fisher budget, balanced Clifford experiment and minimax average per-coordinate risk.
+- [Simultaneous confidence](../science/vector_confidence.md) and [setting rates](../science/setting_rates.md) give the directed bounds, resource separation and probe design formula.
 - [Finite-shot decisions](../science/finite_shot_decisions.md): exact two-call causal gain, full-memory sign experiment, and the qubit exponent.
 - [Model](../science/model.md): retained-memory, delayed-label, and complete-record assumptions.
 
