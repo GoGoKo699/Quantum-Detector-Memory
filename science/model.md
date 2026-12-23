@@ -32,6 +32,8 @@ The user cannot choose or learn $`P`$ before preparing the current probe. Across
 
 A direct implementation measures the local Pauli factors, computes their parity, flips the parity with probability $`(1-\theta)/2`$, and discards all quantum outputs and finer measurement records. The detector is a classical-output interface even when its probe was entangled with an external reference.
 
+For independent contrasts, substitute $`\theta_P`$ for $`\theta`$. The [simultaneous confidence analysis](vector_confidence.md) also permits a known positive distribution on the settings, replacing the uniform factor $`1/M`$ by $`\pi_P`$. The Fisher and average-risk statements below retain uniform sampling.
+
 ## The charged resource
 
 Fix an integer $`1\leq r\leq d`$. At every detector call, **all retained coherent systems accessible to the protocol outside the current input** have joint Hilbert-space dimension at most $`r`$, conditional on the complete classical history. Retained references, coherent controllers, unmeasured future probes, deferred quantum records and purifications all count. The current $`d`$-dimensional input is the sole exception. Irreversibly discarded environments unavailable to the protocol are not retained memory; an accessible purification is.
@@ -92,6 +94,8 @@ The coefficient $`c_r`$ will become the probability that one use supplies an inf
 | Arbitrary adaptive uses, relative entropy against zero | $`\sup_{\mathsf A}D(\omega_\theta^{\mathsf A,N}\Vert\omega_0^{\mathsf A,N})=Nc_rh(\theta)`$ | [Adaptive calibration](adaptive_calibration.md) |
 | Arbitrary adaptive uses, Fisher information | $`\sup_{\mathsf A}F_Q(\omega_\theta^{\mathsf A,N})=Nc_r/(1-\theta^2)`$ | [Fisher information](fisher_information.md) |
 | Separate contrasts, simultaneous calibration | Exact normalized Fisher budget $`Nc_r`$ and sharp average per-coordinate risk | [Vector calibration](vector_calibration.md) |
+| Every independent contrast accurate together | Optimal hard budget with a logarithmic confidence cost | [Simultaneous confidence](vector_confidence.md) |
+| Known nonuniform label probabilities | Two rare families at all memory dimensions, arbitrary positive rates at the memory endpoints | [Setting rates](setting_rates.md) |
 | A common attaining input and readout | Every integer $`r`$ admits an exact flagged-erasure coin with informative probability $`c_r`$ | [Attaining protocol](attaining_protocol.md) |
 | Sign testing at known contrast magnitude | Exact causal and fixed two-call optima for $`n=1,r=1`$, and exact all-budget error at $`r=d`$ | [Finite-shot decisions](finite_shot_decisions.md) |
 
@@ -126,6 +130,8 @@ Thus root-mean-square accuracy $`\epsilon`$ costs $`\Theta(2^{n-k}/\epsilon^2)`$
 
 For the vector model with one unknown contrast per nonidentity Pauli, the exact weighted SLD trace budget is $`\sum_P(1-\theta_P^2)J_{PP}^{(N)}\leq Nc_r`$. The balanced reference experiment attains it, and on a cube $`[-a_0,a_0]^M`$ with $`0\lt a_0\leq1/2`$, the global average per-coordinate risk is $`\Theta(\min\{a_0^2,M/(Nc_r)\})`$. See [vector calibration](vector_calibration.md) for the complete model and proof.
 
+On the same cube, the [simultaneous guarantee](vector_confidence.md) requires the maximum absolute error to be at most $`\epsilon`$ with probability at least $`1-\delta`$ for every vector. For $`0\lt3\epsilon\le a_0`$ and $`0\lt\delta\le1/4`$, the optimal hard budget with uniform labels is $`\Theta(M\log(M/\delta)/(c_r\epsilon^2))`$.
+
 ## Reading route and dependencies
 
 Read the [attaining protocol](attaining_protocol.md) first for the physical mechanism. The [Fisher proof](fisher_information.md) combines Pauli completeness with an operator resolvent bound and an adaptive operator-variance inequality. The [entropy proof](relative_entropy.md) combines a reverse-test inequality with compressed-Pauli completeness. The [adaptive account](adaptive_calibration.md) applies the established replacer-channel chain rule and derives global risk and confidence bounds.
@@ -136,6 +142,6 @@ The [single-qubit example](single_parameter_counterexample.md) isolates the cons
 
 The information frontiers above are exact. The global finite-sample estimation risk is bounded within universal constants. For particular testing losses other probes outperform the erasure-coin construction. The [one-call example](adaptive_calibration.md#finite-sample-scope) compares a nonzero contrast with zero. The [two-call result](finite_shot_decisions.md) compares positive and negative contrasts of known magnitude and optimizes both fixed and causal probe choices.
 
-No exact finite-sample minimax constant, minimax law for every interval excluding zero, or sharp vector sup-norm confidence law is claimed. The detector effects are valid at the endpoints, but the finite Fisher formulas are stated only on the interior. Increasing memory beyond $`d`$ cannot beat the full-memory coefficient one.
+The rate bounds leave the exact minimax constants and general intervals excluding zero unresolved. The detector effects are valid at the endpoints, but the finite Fisher formulas are stated only on the interior. Increasing memory beyond $`d`$ cannot beat the full-memory coefficient one.
 
 If the label is known before preparation, an eigenstate of that label supplies an informative sign every time and removes the memory separation. Changing the label timing, returning the quantum probe, supplying a free purification, or allowing correlated device calls changes the experiment.

@@ -324,17 +324,17 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 **Source pointers:** Watrous 1.2.2; 3.1.1; 5.2; [scalar account](../science/adaptive_calibration.md) and [vector account](../science/vector_calibration.md).
 
-### M27 — High-confidence accuracy
+### M27 — Confidence for one setting or all settings
 
-**Central question:** Where does the logarithm of inverse failure probability enter?
+**Central question:** Why does protecting every estimate add a logarithm of the number of settings?
 
-**Understanding target:** Explain the random number of usable signs, the no-success branch and binary relative-entropy lower bound under the stated epsilon and delta ranges.
+**Understanding target:** Average a confidence bound over the random count of useful signs, including zero. Explain why deleting one active contrast produces a fair-sign reference at exactly one label.
 
-**Dependencies and story role:** M11, M19, M24, M26. Connect the stated mechanism to the eventual memory law.
+**Dependencies and story role:** M11, M19, M24, M26. Turn a comparison of two detectors into a lower bound for many estimates.
 
-**Conceptual connection:** Both directions count every call and match confidence dependence rather than replacing it by a mean-square assertion.
+**Conceptual connection:** At one end of each directed comparison, all deletions share the same probe. At the other end, disjoint wrong decodings share the same failure allowance.
 
-**Source pointers:** Watrous 1.2.2; 5.1–5.2; [canonical scientific account](../science/adaptive_calibration.md).
+**Source pointers:** Watrous 1.2.2 and 5.2.3, [scalar confidence](../science/adaptive_calibration.md#uniform-high-confidence-estimation) and [simultaneous confidence](../science/vector_confidence.md).
 
 ### M28 — The single-qubit counterexample
 
@@ -362,15 +362,15 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 ### M30 — The complete memory law
 
-**Central question:** What is the scientific conclusion, and which changes invalidate the comparison?
+**Central question:** How can two identical lists of setting probabilities lead to different memory requirements?
 
-**Understanding target:** Integrate the exact information frontiers, the scalar and vector global query rates and the finite-shot decision results. Compare them at the same disclosure timing and coherent-memory budget.
+**Understanding target:** Match each information or estimation claim to its loss, timing and memory budget. Explain the difference between a rare commuting family and a full Pauli family on half the probe. Identify what changes when the reference can store half as many qubits as the probe.
 
 **Dependencies and story role:** M21, M25, M26, M27, M29. Integrate the entire contribution and its boundaries.
 
-**Conceptual connection:** The endpoint is one connected account with direct proof and reproduction routes, not a claim to cover every neighboring extension.
+**Conceptual connection:** A common eigenstate can make every rare commuting setting useful. For an incompatible family the same compression bound that controls the uniform experiment applies to the active subsystem. Compare the probe design criterion for arbitrary positive rates without memory with the remaining intermediate-memory question.
 
-**Source pointers:** Watrous 2.1–2.3; 3.1.1; 5.2; [canonical scientific account](../science/model.md).
+**Source pointers:** Watrous 2.1–2.3, 3.1.1 and 5.2, [model](../science/model.md), [rare settings](../science/setting_rates.md) and [worked comparison](WATROUS_BRIDGE.md#protect-every-setting).
 
 ## Reading the result as a whole
 

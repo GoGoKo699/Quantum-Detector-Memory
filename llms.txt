@@ -23,6 +23,10 @@ Canonical files:
 - science/vector_calibration.md: independent setting contrasts, exact weighted
   Fisher budget and balanced Clifford-randomized reference experiment, sharp
   global average per-coordinate squared-error risk.
+- science/vector_confidence.md: optimal uniform-label simultaneous confidence
+  guarantee, per-setting conditional replacement and directed support comparisons.
+- science/setting_rates.md: two assignments of the same rare probabilities,
+  and arbitrary positive known rates at r=1 and r=d.
 - science/finite_shot_decisions.md: equal-prior sign test with known contrast
   magnitude, exact two-call causal and fixed qubit optima with r=1, an exact
   full-memory sign experiment, and the r=1 causal asymptotic exponent.
@@ -51,6 +55,7 @@ Reader routes:
 - Study: worked example, then the Watrous bridge alongside the milestone map.
 - Story: model, attaining protocol, interpretation.
 - Proof: model, then the appropriate Fisher/entropy/adaptive page.
+- Every setting at once: vector_calibration, vector_confidence, then setting_rates.
 - Fixed-budget binary decision: finite_shot_decisions and its verifier.
 - Counterexample: single_parameter_counterexample and its cited source version.
 - Reproduction: verification README, then run its documented command.
@@ -69,7 +74,13 @@ Preserve these distinctions:
   Adaptive KL against zero is exact for every finite N and interior theta.
 - The minimax risk is a rate with explicit bounds, not an exact finite-N risk.
   Its scalar intervals and vector cubes contain zero. No local unbiasedness is
-  required. Vector risk is average per-coordinate MSE; sup-norm logarithms remain open.
+  required. Average per-coordinate MSE and simultaneous sup-norm confidence
+  are different losses. For 0 < 3 epsilon <= a_0 <= 1/2 and 0 < delta <= 1/4,
+  the latter costs order M log(M/delta)/(c_r epsilon^2) under uniform labels.
+- With nonuniform labels the probabilities are known, positive and fixed. The
+  rare-setting comparison holds for n even, every retained dimension and the
+  two specified assignments. The arbitrary-rate order at intermediate memory
+  remains unresolved. No efficient optimizer of the r=1 design is assumed.
 - The erasure coin is equivalent to the constructed experiment, not a
   universal Blackwell dominator of all allowable inputs.
 - At r=d the full noise-sign experiment dominates all allowable protocols by

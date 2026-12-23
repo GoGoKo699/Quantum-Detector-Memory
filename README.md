@@ -2,7 +2,7 @@
 
 **How much quantum memory is needed to calibrate a detector that destroys the probe and returns only a classical record?**
 
-This project determines an exact adaptive retained-memory information frontier and matching global estimation laws, for either one common unknown contrast or distinct unknown contrasts for every setting. The detector privately selects a fresh random Pauli measurement on each use and reveals the setting only after consuming the probe.
+This project determines an exact adaptive retained-memory information frontier and matching global estimation laws, for either one common unknown contrast or distinct unknown contrasts for every setting. The detector privately selects a fresh random Pauli measurement on each use and reveals the setting only after consuming the probe. If every setting must be accurate at once, the optimal cost includes a logarithm of the number of settings. When settings have unequal frequencies, **which observables are rare** can change that cost exponentially.
 
 Let $`d=2^n`$ be the probe dimension and $`r\leq d`$ the dimension of all retained quantum systems during a call. The effects are
 
@@ -29,6 +29,8 @@ For each integer $`r`$, one fixed input and a setting-conditioned reference meas
 | Can coherent adaptive reuse improve distinguishability from zero? | Exact maximum relative entropy $`Nc_rh(\theta)`$ after $`N`$ calls | [Entropy](science/relative_entropy.md) and [adaptive calibration](science/adaptive_calibration.md) |
 | What is the global estimation cost? | Minimax mean-square error within a factor 32 of $`\min\{a^2,1/(Nc_r)\}`$ on $`[-a,a]`$ | [Finite-sample guarantees](science/adaptive_calibration.md) |
 | What if all Pauli settings have independent unknown contrasts? | Exact weighted Fisher budget $`Nc_r`$ and minimax average per-coordinate MSE $`\Theta(\min\{a_0^2,M/(Nc_r)\})`$ | [Simultaneous calibration](science/vector_calibration.md) |
+| Can every setting be accurate at once? | A matching logarithmic cost even against adaptive coherent strategies | [Simultaneous confidence](science/vector_confidence.md) |
+| Do the frequencies alone determine the cost? | Identical frequencies can give exponentially different query counts without a reference | [Rare settings](science/setting_rates.md) |
 | Can a first report improve the choice of a second probe? | Exact causal advantage for two-call contrast-sign testing with no retained qubit | [Finite-shot decisions](science/finite_shot_decisions.md) |
 | Can one scalar detector parameter benefit from an ancilla? | A six-outcome qubit detector has an exact factor-three Fisher advantage | [Qubit counterexample](science/single_parameter_counterexample.md) |
 
@@ -60,7 +62,20 @@ N=\Theta\left(\frac{M}{c_r\epsilon^2}\right)
 \qquad r=2^k.
 ```
 
-The nontrivial small-error regime and the fixed cube $`[-a_0,a_0]^M`$, $`0\lt a_0\leq1/2`$, are specified in the [vector theorem and proof](science/vector_calibration.md). Simultaneous high-confidence sup-norm error is a different loss; its optimal logarithmic dependence is not determined here.
+The nontrivial small-error regime and the fixed cube $`[-a_0,a_0]^M`$, $`0\lt a_0\leq1/2`$, are specified in the [vector theorem and proof](science/vector_calibration.md).
+
+### When every estimate must be accurate
+
+For $`0\lt3\epsilon\le a_0\le1/2`$ and $`0\lt\delta\le1/4`$, require **every** error to be at most $`\epsilon`$ with probability at least $`1-\delta`$, uniformly on that cube. Under uniform labels the optimal hard call budget is
+
+```math
+N^\star_\infty=\Theta\!\left(
+\frac{M}{c_r\epsilon^2}\log\frac M\delta\right).
+```
+
+Prepare the balanced probe on each call, keep useful signs under the disclosed label and return one mean per label, using zero for an empty tally. The [confidence proof](science/vector_confidence.md) shows why joint quantum processing cannot remove the logarithm. Every call counts, including erasures.
+
+For a [nonuniform example](science/setting_rates.md), take even $`n`$ and give $`d-1`$ labels probability $`M^{-2}`$ each. Distribute the remaining mass equally. If the rare settings are the nonidentity $`Z`$ strings, an all-zero probe is informative for all of them. Assign those same frequencies to the full nonidentity Pauli family on the first half of the probe instead. Without a retained qubit, the optimal call count increases by a factor of order $`2^{n/2}`$. Retaining half as many qubits as the probe removes the gap in order. For arbitrary known positive rates, a [probe design formula](science/setting_rates.md#arbitrary-positive-rates-without-retained-qubits) gives the cost without retained qubits.
 
 ## Two calls can favor feedback
 
@@ -72,7 +87,7 @@ Start with the [model, assumptions and exact claims](science/model.md), then the
 
 The [interpretation](science/interpretation.md) explains why disclosure timing matters and compares the result with depolarizing-channel estimation. The [related-work account](references/RELATED_WORK.md) and [structured bibliography](references/references.bib) credit the inherited local Schmidt form, ancillary calibration, Pauli-learning memory tradeoffs and channel-estimation and replacer-amortization methods. The [LLM reading guide](llms.txt) maps questions to their authoritative files.
 
-The new claim is the solved destructive-detector calibration model and its consequences. Generic ancillary advantage, the zero-contrast rank numerator and exponential memory tradeoffs have established precedents.
+The detector-specific results rely on the order of disclosure and the dimension of the entire retained reference. Generic ancillary advantage, the zero-contrast rank numerator and exponential memory tradeoffs have established precedents.
 
 ## Learn the project
 
@@ -101,7 +116,7 @@ The [verification guide](verification/README.md) documents the actual matrix che
 
 The setting is disclosed after preparation. Every accessible retained coherent register, future entangled probe and purification counts in $`r`$. Preparation and reference readout are trusted; detector calls are independent. Query budgets count failures and are worst-case budgets. The explicit powers-of-two implementation uses local gates and measurements; efficient arbitrary-$`r`$ encoding is not asserted.
 
-The exact adaptive Fisher optimum holds at interior scalar contrasts. The global scalar and vector minimax laws concern intervals and cubes containing zero, and the vector risk is average per-coordinate squared error. The exact two-call no-reference result concerns a one-qubit detector and a known contrast magnitude. Returning the quantum probe or revealing the setting before preparation changes the resource model.
+The exact adaptive Fisher optimum holds at interior scalar contrasts. The global scalar and vector minimax laws concern intervals and cubes containing zero. The vector guarantees distinguish average squared error from a single confidence event for all settings. The nonuniform analysis assumes known positive rates and independent draws. The exact two-call no-reference result concerns a one-qubit detector and a known contrast magnitude. Returning the quantum probe or revealing the setting before preparation changes the resource model.
 
 ## Purpose and contact
 

@@ -644,6 +644,136 @@ def check_balanced_vector_experiment(checks, rng):
         checks.count("sign_entropy_quadratic_grid_points")
 
 
+def check_directed_calibration(checks, rng):
+    """Evaluate both calls and every conditional memory from the detector effects."""
+    t = 0.5
+    _, ps = pauli_family(1)
+    eye = SINGLE_PAULIS[0]
+
+    def transcript(active):
+        theta = np.array([t if j in active else 0. for j in range(3)])
+        es, _ = vector_effects(ps, theta, np.zeros(3))
+        first = np.trace(es @ ((eye + ps[2]) / 2), axis1=1, axis2=2).real
+        rows = []
+        for i, prob in enumerate(first):
+            # A positive report prepares +X, a negative report +Y.
+            probe = (eye + ps[0 if i % 2 else 1]) / 2
+            rows.append(prob * np.trace(es @ probe, axis1=1, axis2=2).real)
+        return np.array(rows)
+
+    upper = transcript({0, 2})
+    checks.close("feedback_joint_mass_error", upper.sum(), 1.)
+    # Z is useful on call one. On call two, X is useful if s_1 is +,
+    # which has probability (1+t/3)/2 = 7/12 at the upper source.
+    for j, freq in [(2, 1.), (0, 7/12)]:
+        lower = transcript({0, 2} - {j})
+        kl = np.sum(upper * np.log(upper/lower))
+        checks.close("feedback_coordinate_divergence_error", kl, freq*h(t)/3)
+        checks.count("feedback_coordinate_comparisons")
+
+    # Keep a coherent memory, with the first report controlling a unitary.
+    # Include the two rare-label families with the same nonuniform law.
+    d = 4
+    labels, ps = pauli_family(2)
+    families = [[i for i, (a, b) in enumerate(labels)
+                 if a in (0, 3) and b in (0, 3)],
+                [i for i, (_, b) in enumerate(labels) if b == 0]]
+    m = len(ps)
+    beta = m**-2
+    for family_index, family in enumerate(families):
+        if len(family) != 3:
+            raise AssertionError("Wrong number of rare settings")
+        rates = np.full(m, (1-3*beta)/(m-3))
+        rates[family] = beta
+        for r in (1, 2, 3):
+            initial = mixed_state(rng, d*r)
+            fresh = np.diag([1., 0., 0., 0.])
+            controls = [random_unitary(rng, d*r) for _ in range(3)]
+            budget = 3 if family_index == 0 else 2*min(2, r)-1
+
+            def outputs(active):
+                theta = np.array([t if j in active else 0. for j in range(m)])
+                es, _ = vector_effects(ps, theta, np.zeros(m))
+                es *= (m*np.repeat(rates, 2))[:, None, None]
+                memories = apply_effects(es, initial, d, r)
+                blocks = []
+                for i, memory in enumerate(memories):
+                    u = controls[i % len(controls)]
+                    second = u @ np.kron(fresh, memory) @ u.conj().T
+                    blocks.extend(apply_effects(es, second, d, r))
+                checks.close("directed_tree_mass_error",
+                             np.trace(blocks, axis1=1, axis2=2).sum(), 1.)
+                return blocks
+
+            lower = {j: outputs({j}) for j in family}
+            for a, b in itertools.combinations(family, 2):
+                actual = outputs({a, b})
+                total = 0.
+                for j in (a, b):
+                    kl = math.fsum(relative_entropy(x, y)
+                                   for x, y in zip(actual, lower[j]))
+                    checks.bounded("directed_single_edge_excess", kl, 2*beta*h(t))
+                    total += kl
+                    checks.count("coherent_directed_edges")
+                checks.bounded("directed_deletion_sum_excess", total, 2*beta*budget*h(t))
+                checks.count("coherent_directed_sums")
+
+
+def check_rare_probes(checks, rng):
+    """Test rare-family information directly on the complete two-half probe."""
+    t = 0.5
+    for m in (1, 2):
+        side = 2**m
+        d = side**2
+        labels, matrices = pauli_family(2*m)
+        for commuting in (True, False):
+            selected = [i for i, label in enumerate(labels)
+                        if (all(a in (0, 3) for a in label) if commuting
+                            else not any(label[m:]))]
+            ps = matrices[selected]
+            if len(ps) != d-1:
+                raise AssertionError("Rare family does not have d-1 labels")
+            es, _ = effects(ps, t)
+            fair, _ = effects(ps, 0.)
+            # Each conditional channel consists of two sign blocks.
+            es *= len(ps)
+            fair *= len(ps)
+            for r in range(1, side+1):
+                ideal = (subset_state(d, np.array([0])) if commuting
+                         else subset_state(d, side*np.arange(r)))
+                limit = len(ps) if commuting else side*r-1
+                for state in (ideal, mixed_state(rng, d*r)):
+                    width = state.shape[0]//d
+                    out = apply_effects(es, state, d, width)
+                    ref = apply_effects(fair, state, d, width)
+                    divergence = math.fsum(relative_entropy(x, y)
+                                           for x, y in zip(out, ref))
+                    checks.bounded("rare_information_excess", divergence, limit*h(t))
+                    if state is ideal:
+                        checks.close("rare_specialized_attainment_error",
+                                     divergence, limit*h(t))
+                    checks.count("rare_probe_inputs")
+
+    # Memory-free design with nonzero weights of different magnitudes and signs.
+    _, ps = pauli_family(1)
+    rates = np.array([0.1, 0.3, 0.6])
+    theta = np.array([-0.3, 0.2, 0.5])
+    es, _ = vector_effects(ps, theta, np.zeros(3))
+    es *= (3*np.repeat(rates, 2))[:, None, None]
+    scores = np.zeros(3)
+    weights = np.zeros(3)
+    second = np.zeros(3)
+    for p, v in [(0.4, [-0.3, 0.5, 0.6]), (0.6, [0.1, -0.8, -0.2])]:
+        state = (SINGLE_PAULIS[0] + np.einsum("i,iab->ab", v, ps)) / 2
+        probs = np.trace(es @ state, axis1=1, axis2=2).real.reshape(3, 2)
+        scores += p*np.asarray(v)*(probs[:, 1] - probs[:, 0])
+        weights += p*np.square(v)
+        second += p*np.square(v)*probs.sum(axis=1)
+    checks.close("design_score_mean_error", scores, rates*weights*theta)
+    checks.close("design_weight_mean_error", second, rates*weights)
+    checks.count("design_coordinates", 3)
+
+
 def run_all():
     rng = np.random.default_rng(SEED)
     checks = Checks()
@@ -656,12 +786,15 @@ def run_all():
     check_all_contrast_increments(checks, rng)
     check_nonzero_two_query_budgets(checks, rng)
     check_balanced_vector_experiment(checks, rng)
+    check_directed_calibration(checks, rng)
+    check_rare_probes(checks, rng)
     return {
         "status": "pass",
         "seed": SEED,
         "python": platform.python_version(),
         "numpy": np.__version__,
         "dimensions": [2, 4, 8],
+        "rare_probe_dimensions": [4, 16],
         "memory_dimensions": "every integer 1 <= r <= d",
         "theta_values": list(THETAS),
         "tolerances": {
