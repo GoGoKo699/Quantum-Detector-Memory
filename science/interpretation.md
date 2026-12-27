@@ -75,6 +75,8 @@ A single inaccurate setting contributes only one term to the average loss. It ca
 
 When some settings are rare, a known common eigenstate can make each rare visit useful. A full family of incompatible settings on half the probe instead requires a reference of the corresponding dimension to reach that same useful fraction. The [two assignments](setting_rates.md) have identical label frequencies. Their comparison isolates the role of the observables acting on the probe, even with all classical records available.
 
+Even the number of affected blocks does not determine this cost. With a fixed reference, the [overlap of rare supports](reference_placement.md) dictates how often several settings can share a single preparation. For large enough blocks a classical distribution over placements captures the optimal order, including against coherent adaptation. The distribution changes which qubits are entangled before the setting is revealed.
+
 ## Assumptions with operational consequences
 
 **Label timing.** If $`P`$ is supplied before preparation, an unassisted $`P`$ eigenstate converts every call into a sign with mean $`\theta`$. Then the coefficient is one even without retained quantum memory. The order of access is a load-bearing assumption.

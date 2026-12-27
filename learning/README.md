@@ -10,4 +10,6 @@ The bridge adds the Fisher-information and detector-specific arguments that are 
 
 To see why the assignment of rare labels matters, start with [three rare two-qubit settings](WATROUS_BRIDGE.md#protect-every-setting). Follow a shared probe through the [confidence proof](../science/vector_confidence.md) and compare [two detectors with the same setting frequencies](../science/setting_rates.md).
 
+For intermediate memory, work through [six pairs with four available blocks](WATROUS_BRIDGE.md#six-pairs-and-four-reference-blocks). Then follow [the proof](../science/reference_placement.md) from the sign blocks to a single distribution over reference placements. M30 ties the two frequency comparisons together.
+
 Fisher information measures local sensitivity. Its exact scalar frontier is additive even under adaptive coherent reuse. Divergence against zero controls a global comparison. In the [finite-shot sign test](../science/finite_shot_decisions.md), the objective is the chance of choosing the correct sign at a known contrast magnitude. Use the [worked decision](WATROUS_BRIDGE.md#bridge-6-take-a-second-shot) to see how the first detector report changes the best second probe.

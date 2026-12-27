@@ -207,6 +207,12 @@ Yuzhou Gu, Xin Li and Yinzhan Xu, **“Tight Bounds for Noisy Computation of Hig
 
 Related access models include [Pauli Learning Memory Thresholds](https://github.com/GoGoKo699/Pauli-Learning-Memory-Thresholds/blob/3db23786e51112814b41bf0dc06a515bd418cfeb/science/model.md), which returns a Pauli channel output and permits a late coefficient request, and [Quantum Learning Batch Threshold](https://github.com/GoGoKo699/Quantum-Learning-Batch-Threshold/blob/d4c34062f0d5996bf39403a08b418541778f7fec/science/model.md), where source markers refer to one fixed hidden word. Neither interface gives the independent cube of destructive measurements used here.
 
+## Placing a reference across overlapping supports
+
+[Kim and Oh](#kimoh2026), Supplement Eq. (S122), count fixed-weight Pauli strings covered by stabilizer measurements with Bell pairs on a subset of sites. The [partial-Bell protocol for learning channel coefficients](https://github.com/GoGoKo699/Pauli-Learning-Memory-Thresholds/blob/3db23786e51112814b41bf0dc06a515bd418cfeb/science/partial_bell.md) also randomizes paired sites. Its [coherent converse](https://github.com/GoGoKo699/Pauli-Learning-Memory-Thresholds/blob/3db23786e51112814b41bf0dc06a515bd418cfeb/science/coherent_memory.md) uses a weighted Pauli bound for a returned channel output and a late coefficient request. Both are precedents for allocating entanglement across possible supports.
+
+In the [destructive detector problem](../science/reference_placement.md), the setting changes on each call and the unknowns are independent contrasts. The receiver needs a single confidence event for all of them. The new step bounds an arbitrary coherent input's conditional relative entropies across all rare supports at once. A Bell projection on a vectorized matrix gives an auxiliary random set. Reweighting and reducing this set to the allowed size yields one feasible placement law, even when the supports intersect and their probabilities differ. The result is limited to the stated frequencies and block dimensions. The fixed-size example bounds the exponential penalty separately.
+
 ## Fixed-budget binary control
 
 <a id="nitinawarat2013"></a>

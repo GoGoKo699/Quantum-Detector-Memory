@@ -774,6 +774,97 @@ def check_rare_probes(checks, rng):
     checks.count("design_coordinates", 3)
 
 
+
+def check_placement(checks):
+    """Compare physical sign blocks with an auxiliary Bell distribution."""
+    rng = np.random.default_rng(SEED + 1)
+    t = 0.5
+    for m, k in [(3, 1), (3, 2), (4, 2), (4, 3)]:
+        d, r = 2**m, 2**k
+        labels, paulis = pauli_family(m)
+        # Unequal Schmidt weights and complex Schmidt vectors.
+        lam = np.geomspace(1., 1.e-4, r)
+        lam /= lam.sum()
+        basis, _ = np.linalg.qr(rng.normal(size=(d, r)) + 1j*rng.normal(size=(d, r)))
+        coeff = basis * np.sqrt(lam)
+        state = np.outer(coeff.ravel(), coeff.ravel().conj())
+        root = coeff @ basis.conj().T
+        sigma = memory_marginal(state, d, r)
+        P = np.concatenate([np.eye(d)[None], paulis])
+        ops, _ = effects(P, t)
+        blocks = apply_effects(ops*len(P), state, d, r).reshape(len(P), 2, r, r)
+        # Each vectorized Pauli divided by sqrt(d) is a product of Bell states.
+        # Local identity factors are exactly the successful projections.
+        bell, weights = {}, {}
+        sites = frozenset(range(m))
+        for idx, label in enumerate([(0,)*m] + labels):
+            e = frozenset(i for i, value in enumerate(label) if value)
+            T = sites - e
+            bell[T] = bell.get(T, 0.) + abs(np.vdot(P[idx], root))**2/d
+            w = np.trace(root @ P[idx] @ root @ P[idx]).real
+            weights[e] = weights.get(e, 0.) + w
+            g = math.fsum(relative_entropy(a, sigma/2) for a in blocks[idx])
+            checks.bounded("placement_divergence_excess", g, t*t*w)
+            checks.count("placement_sign_channels")
+        checks.close("placement_bell_total_error", sum(bell.values()), 1.)
+        for e in weights:
+            prob = sum(p for T, p in bell.items() if e <= T)
+            twirl = sum(w for S, w in weights.items() if S <= e)/4**len(e)
+            checks.close("placement_twirl_error", prob, twirl)
+            checks.bounded("placement_joint_tail_excess", prob, min(1., r/2**len(e)))
+            checks.count("placement_twirl_sets")
+        for h_max in range(1, k+1):
+            # Accumulate unnormalized mass on actual k-sets. Check simultaneous
+            # domination before dividing by the normalizing factor.
+            mass = {}
+            for T, p in bell.items():
+                factor = max(1., math.comb(len(T), h_max)/math.comb(k, h_max))
+                if len(T) > k:
+                    choices = [frozenset(U) for U in itertools.combinations(T, k)]
+                else:
+                    choices = [T | frozenset(sorted(sites-T)[:k-len(T)])]
+                for U in choices:
+                    mass[U] = mass.get(U, 0.) + p * factor/len(choices)
+            for e in weights:
+                if len(e) <= h_max:
+                    prob = sum(p for T, p in bell.items() if e <= T)
+                    covered = sum(p for U, p in mass.items() if e <= U)
+                    checks.bounded("placement_coverage_excess", prob, covered)
+                    checks.count("placement_coverages")
+
+    # A rank-limited probe can pass more than k mathematical Bell tests.
+    # Test two D=16 pure spectators by direct projection on one block pair.
+    E = np.zeros((16, 16))
+    E[0, 0] = 1
+    pass_prob = abs(np.vdot(np.eye(16)/4, E))**2
+    checks.close("placement_overrun_error", 1-(1-pass_prob)**2, 31/256)
+
+    # Count the supports covered by each placement without a density formula.
+    for edges, expected in [(list(itertools.combinations(range(4), 2)), 6),
+                            ([(i, i+1) for i in range(0, 12, 2)], 2)]:
+        maximum = max(sum(set(e) <= set(U) for e in edges)
+                      for U in itertools.combinations(range(12), 4))
+        checks.close("placement_graph_error", maximum, expected, tolerance=0)
+        checks.count("placement_graphs")
+
+    # For five triples enumerate all 3003 placements and all 243 supports.
+    groups = [range(i, i+3) for i in range(0, 15, 3)]
+    transversal = [set(e) for e in itertools.product(*groups)]
+    concentrated = [set(e) for e in itertools.islice(itertools.combinations(range(10), 5), 243)]
+    checks.close("placement_dense_error", len(concentrated), 243, tolerance=0)
+    maximum = 0
+    for U in itertools.combinations(range(15), 10):
+        selected = set(U)
+        maximum = max(maximum, sum(e <= selected for e in transversal))
+        checks.count("placement_triple_subsets")
+    checks.close("placement_triples_error", maximum, 32, tolerance=0)
+    # Omitting one uniformly chosen block per triple attains equal coverage.
+    for e in transversal:
+        hits = sum(e.isdisjoint(V) for V in transversal)
+        checks.close("placement_equal_coverage_error", hits, 32, tolerance=0)
+        checks.count("placement_triple_supports")
+
+
 def run_all():
     rng = np.random.default_rng(SEED)
     checks = Checks()
@@ -788,9 +879,11 @@ def run_all():
     check_balanced_vector_experiment(checks, rng)
     check_directed_calibration(checks, rng)
     check_rare_probes(checks, rng)
+    check_placement(checks)
     return {
         "status": "pass",
         "seed": SEED,
+        "placement_seed": SEED + 1,
         "python": platform.python_version(),
         "numpy": np.__version__,
         "dimensions": [2, 4, 8],
@@ -814,8 +907,16 @@ def run_all():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Also write the JSON result to this path.")
+    parser.add_argument("--placement-only", action="store_true",
+                        help="Run just the reference placement checks.")
     args = parser.parse_args()
-    result = run_all()
+    if args.placement_only:
+        checks = Checks()
+        check_placement(checks)
+        result = {"status": "pass", "seed": SEED + 1, "scope": "reference placement",
+                  "counts": checks.counts, "observed_maxima": checks.maxima}
+    else:
+        result = run_all()
     rendered = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

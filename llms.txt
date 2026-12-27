@@ -27,6 +27,9 @@ Canonical files:
   guarantee, per-setting conditional replacement and directed support comparisons.
 - science/setting_rates.md: two assignments of the same rare probabilities,
   and arbitrary positive known rates at r=1 and r=d.
+- science/reference_placement.md: optimal call order by Bell-pair placement
+  for intersecting rare supports under dimension conditions, with a separate
+  exponential separation for fixed twelve-qubit blocks.
 - science/finite_shot_decisions.md: equal-prior sign test with known contrast
   magnitude, exact two-call causal and fixed qubit optima with r=1, an exact
   full-memory sign experiment, and the r=1 causal asymptotic exponent.
@@ -56,6 +59,7 @@ Reader routes:
 - Story: model, attaining protocol, interpretation.
 - Proof: model, then the appropriate Fisher/entropy/adaptive page.
 - Every setting at once: vector_calibration, vector_confidence, then setting_rates.
+- Limited references: reference_placement and verification/run_all.py --placement-only.
 - Fixed-budget binary decision: finite_shot_decisions and its verifier.
 - Counterexample: single_parameter_counterexample and its cited source version.
 - Reproduction: verification README, then run its documented command.
@@ -79,8 +83,13 @@ Preserve these distinctions:
   the latter costs order M log(M/delta)/(c_r epsilon^2) under uniform labels.
 - With nonuniform labels the probabilities are known, positive and fixed. The
   rare-setting comparison holds for n even, every retained dimension and the
-  two specified assignments. The arbitrary-rate order at intermediate memory
-  remains unresolved. No efficient optimizer of the r=1 design is assumed.
+  two specified assignments. For rare supports on m blocks of dimension D,
+  the placement theorem uses k retained blocks, D >= m^2 and either maximum
+  support size at most two or D >= (k+1) binom(m,k+1). Rates are common
+  within each designated support, at most 1/M. Other labels split residual mass
+  equally. Arbitrary label rates at intermediate memory remain unresolved.
+  At fixed D=4096 the triple comparison gives exponential bounds with
+  different exponents. No efficient optimization guarantee is assumed.
 - The erasure coin is equivalent to the constructed experiment, not a
   universal Blackwell dominator of all allowable inputs.
 - At r=d the full noise-sign experiment dominates all allowable protocols by
