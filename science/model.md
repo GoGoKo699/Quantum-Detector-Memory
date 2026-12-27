@@ -132,6 +132,8 @@ For the vector model with one unknown contrast per nonidentity Pauli, the exact 
 
 On the same cube, the [simultaneous guarantee](vector_confidence.md) requires the maximum absolute error to be at most $`\epsilon`$ with probability at least $`1-\delta`$ for every vector. For $`0\lt3\epsilon\le a_0`$ and $`0\lt\delta\le1/4`$, the optimal hard budget with uniform labels is $`\Theta(M\log(M/\delta)/(c_r\epsilon^2))`$.
 
+For known unequal rates, the [rare-setting comparison](setting_rates.md) examines a commuting family and a full Pauli family on a subsystem. The [reference placement theorem](reference_placement.md) treats overlapping block supports with a common rate within each support and the stated block-size conditions. The estimator picks a fresh set of blocks to entangle on each call. Its optimal order follows from a bound on all covered supports together.
+
 ## Reading route and dependencies
 
 Read the [attaining protocol](attaining_protocol.md) first for the physical mechanism. The [Fisher proof](fisher_information.md) combines Pauli completeness with an operator resolvent bound and an adaptive operator-variance inequality. The [entropy proof](relative_entropy.md) combines a reverse-test inequality with compressed-Pauli completeness. The [adaptive account](adaptive_calibration.md) applies the established replacer-channel chain rule and derives global risk and confidence bounds.

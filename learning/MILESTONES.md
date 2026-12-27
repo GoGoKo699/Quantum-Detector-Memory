@@ -364,13 +364,13 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 
 **Central question:** How can two identical lists of setting probabilities lead to different memory requirements?
 
-**Understanding target:** Match each information or estimation claim to its loss, timing and memory budget. Explain the difference between a rare commuting family and a full Pauli family on half the probe. Identify what changes when the reference can store half as many qubits as the probe.
+**Understanding target:** Match each information or estimation claim to its loss, timing and memory budget. Explain the difference between a rare commuting family and a full Pauli family on half the probe. Explain how overlapping pairs can share a preparation. Distinguish an exact coverage ratio from the optimal call bounds up to constants.
 
 **Dependencies and story role:** M21, M25, M26, M27, M29. Integrate the entire contribution and its boundaries.
 
-**Conceptual connection:** A common eigenstate can make every rare commuting setting useful. For an incompatible family the same compression bound that controls the uniform experiment applies to the active subsystem. Compare the probe design criterion for arbitrary positive rates without memory with the remaining intermediate-memory question.
+**Conceptual connection:** A common eigenstate can make every rare commuting setting useful. For an incompatible family the same compression bound that controls the uniform experiment applies to the active subsystem. For intermediate memory, connect vectorization to the auxiliary Bell tests and explain why their success set needs reweighting. Identify the frequency and dimension conditions and the open fixed-block exponent.
 
-**Source pointers:** Watrous 2.1–2.3, 3.1.1 and 5.2, [model](../science/model.md), [rare settings](../science/setting_rates.md) and [worked comparison](WATROUS_BRIDGE.md#protect-every-setting).
+**Source pointers:** Watrous 2.1–2.3, 3.1.1 and 5.2, [model](../science/model.md), [rare settings](../science/setting_rates.md), [worked comparison](WATROUS_BRIDGE.md#protect-every-setting), [six pairs](WATROUS_BRIDGE.md#six-pairs-and-four-reference-blocks) and [reference placement](../science/reference_placement.md).
 
 ## Reading the result as a whole
 

@@ -162,6 +162,16 @@ For a physical example take a two-qubit probe with fifteen possible settings. Gi
 
 These are useful fractions for concrete probes. The [two-rate proof](../science/setting_rates.md) turns the corresponding information budgets into a bound on **all** adaptive procedures. It also accounts for every common label and every call spent waiting for a rare one.
 
+### Six pairs and four reference blocks
+
+Think of twelve blocks of eight input qubits each. The memory can hold the partners of all qubits on four blocks. A rare pair means every Pauli that acts nontrivially on exactly those two blocks. Each such label has its own unknown contrast and the same probability $`M^{-2}`$. The other settings share the remaining mass equally.
+
+On blocks 1 through 4 there are six possible pairs. A placement on these four blocks covers all six. Now move the six pairs to disjoint locations, one pair on blocks 1 and 2, the next on 3 and 4, and so forth. Four blocks cover at most two pairs. Choosing two pairs uniformly makes each useful on one third of its visits. This triples the rare design cost. The optimal **query** cost is characterized up to universal factors, so the finite query ratio need not be three.
+
+What if a receiver entangles the probe across all twelve blocks? Watrous [Chapter 1](https://cs.uwaterloo.ca/~watrous/TQI/TQI.1.pdf), Section 1.1.2, Eqs. (1.127)–(1.134), lets us view a matrix as a vector with the same Hilbert–Schmidt length. Apply this to the square root of the probe state. Projecting a block and its mathematical copy onto the maximally entangled vector keeps exactly the identity component on that block. This is how the proof reads an average over Pauli settings from one random set of successes.
+
+A pure zero block still has squared overlap $`1/D`$ with this test on its two copies. The set of successes can therefore be larger than the physical reference. The [conversion argument](../science/reference_placement.md#converting-the-random-set-into-a-placement) gives larger sets extra weight before reducing them to the permitted size. This pays for the chance of losing a complete pair in the reduction. Only the protocol's actual Bell partners count against the receiver's budget.
+
 ## Bridge 6: take a second shot
 
 Watrous Section 3.1.1 connects equal-prior binary success to trace distance. For the detector with no retained reference, the two transcript states are diagonal, so this becomes total variation between two classical distributions. If the contrast is $`\pm\theta`$ with equal prior, prepare a qubit with Bloch vector $`(1,1,0)/\sqrt2`$ and consider the setting in the first report.

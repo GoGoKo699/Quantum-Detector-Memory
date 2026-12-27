@@ -31,6 +31,7 @@ For each integer $`r`$, one fixed input and a setting-conditioned reference meas
 | What if all Pauli settings have independent unknown contrasts? | Exact weighted Fisher budget $`Nc_r`$ and minimax average per-coordinate MSE $`\Theta(\min\{a_0^2,M/(Nc_r)\})`$ | [Simultaneous calibration](science/vector_calibration.md) |
 | Can every setting be accurate at once? | A matching logarithmic cost even against adaptive coherent strategies | [Simultaneous confidence](science/vector_confidence.md) |
 | Do the frequencies alone determine the cost? | Identical frequencies can give exponentially different query counts without a reference | [Rare settings](science/setting_rates.md) |
+| Where should a limited reference go? | Random Bell-pair placement is optimal in order for overlapping supports under explicit block-size conditions | [Placement theorem](science/reference_placement.md) |
 | Can a first report improve the choice of a second probe? | Exact causal advantage for two-call contrast-sign testing with no retained qubit | [Finite-shot decisions](science/finite_shot_decisions.md) |
 | Can one scalar detector parameter benefit from an ancilla? | A six-outcome qubit detector has an exact factor-three Fisher advantage | [Qubit counterexample](science/single_parameter_counterexample.md) |
 
@@ -77,6 +78,14 @@ Prepare the balanced probe on each call, keep useful signs under the disclosed l
 
 For a [nonuniform example](science/setting_rates.md), take even $`n`$ and give $`d-1`$ labels probability $`M^{-2}`$ each. Distribute the remaining mass equally. If the rare settings are the nonidentity $`Z`$ strings, an all-zero probe is informative for all of them. Assign those same frequencies to the full nonidentity Pauli family on the first half of the probe instead. Without a retained qubit, the optimal call count increases by a factor of order $`2^{n/2}`$. Retaining half as many qubits as the probe removes the gap in order. For arbitrary known positive rates, a [probe design formula](science/setting_rates.md#arbitrary-positive-rates-without-retained-qubits) gives the cost without retained qubits.
 
+### When rare observables share blocks
+
+Can the same memory serve several rare settings? Divide a 96-qubit probe into twelve blocks of eight qubits each and retain four blocks. If all six rare pairs lie among the same four blocks, one placement of Bell pairs covers all six. If the six pairs are disjoint, one placement covers at most two. Randomly selecting two of those pairs gives each the same chance of coverage.
+
+The [placement theorem](science/reference_placement.md) turns this counting problem into a call bound even against coherent feedback. It allows any graph of rare pairs when the block dimension is at least the square of the block count. Each rare support can have its own known per-label rate up to $`1/M`$, equal across the Paulis on that support. The remaining labels split the residual probability equally. Larger supports admit a related bound with a stronger dimension condition.
+
+At a fixed block size of twelve qubits, two detectors with the **same list of label frequencies and the same rare support sizes** can still have [exponentially different optimal call counts](science/reference_placement.md#an-exponential-gap-at-fixed-block-size). Both retain two thirds as many qubits as the probe. The exact exponent remains open.
+
 ## Two calls can favor feedback
 
 For a qubit detector with equally likely contrasts $`+\theta`$ and $`-\theta`$, $`0\lt\theta\lt1`$, a causal choice of the second probe improves the best fixed two-call success probability by $`\theta(2\sqrt2-1-\sqrt3)/18`$ without retaining a qubit. Repeating a Pauli eigenstate reaches the optimal asymptotic error exponent. With a full retained reference, each call reveals one independent detector noise sign, and majority voting attains the exact error at any budget. See the [proof and probe choices](science/finite_shot_decisions.md).
@@ -108,6 +117,7 @@ From the repository root:
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
+python3 verification/run_all.py --placement-only  # focused check
 ```
 
 The [verification guide](verification/README.md) documents the actual matrix checks, deterministic cases, expected tolerances and scope. These corroborate finite-dimensional calculations; the universal adaptive and minimax statements rest on the written proofs.

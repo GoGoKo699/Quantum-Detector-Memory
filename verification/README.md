@@ -19,7 +19,7 @@ The script prints one JSON object and exits successfully only if every check pas
 python verification/run_all.py --output /tmp/quantum_detector_memory_results.json
 ```
 
-The deterministic random seed is `20261030`. The script imports only NumPy and the Python standard library. It needs no network access, external data, plotting package, or quantum-computing framework after dependency installation.
+The main random seed is `20261030`. The script imports only NumPy and the Python standard library. It needs no network access, external data, plotting package, or quantum-computing framework after dependency installation.
 
 ## What is checked
 
@@ -59,6 +59,16 @@ The [directed comparison](../science/vector_confidence.md#different-incoming-sta
 The two-qubit test assigns probability $`1/225`$ to each of three rare settings and splits the remainder over the other twelve. For each of the [two assignments](../science/setting_rates.md) and each retained dimension 1, 2 or 3, it propagates the full density matrix through two calls. The first outcome selects a control unitary on the reference and next probe. The calculation keeps all 900 classical branches with their subnormalized final memory states. It compares every pair of active rare labels with each of its two single-coordinate deletions, checking both the individual divergences and the outgoing sum.
 
 The rare-probe test builds the **conditional** two-sign effects for every rare label, without replacing the idle input qubits by a smaller model. It checks the divergence sum on a specialized input and a generic mixed state for each assignment, using reference budgets up to the dimension of half the probe. The specialized inputs saturate the respective sums. Uniform allocation within the active Pauli family uses the balanced-orbit construction checked separately above. The arbitrary-rate test checks the numerator and denominator moments of the weighted estimator directly from the setting and sign probabilities. No finite simulation is used to extrapolate a confidence tail.
+
+## Reference placement
+
+Use `python verification/run_all.py --placement-only` for just this part of the suite. It also runs in the default command. The dedicated seed is `20261031`.
+
+- On three and four single-qubit blocks, use complex Schmidt vectors with unequal weights, contract the conditional detector effects and diagonalize the resulting sign blocks. Compare 640 conditional divergences, including identity controls, to the [square-root bound](../science/reference_placement.md#a-bound-sensitive-to-the-probe-spectrum). Independently enumerate the doubled Bell basis and compare 48 joint probabilities with Pauli averages. Check the coverage inequalities after assigning the weighted mass to actual placements. These small dimensions exercise the identities before the large-block estimates.
+- Test why a sharp cutoff on auxiliary successes would fail. For a reference filling two blocks and two pure spectators at block dimension 16, the chance of more than two Bell successes is $`31/256`$.
+- Enumerate four-block subsets of twelve sites. The maximum number of covered pairs is six for a clique and two for a matching. Enumerate all 3,003 placements of ten blocks among five triples. The maximum number of covered transversals is 32 out of 243, and every transversal is covered by exactly 32 of the 243 placements omitting one block per triple.
+
+These deterministic finite tests supplement the [adaptive proof](../science/reference_placement.md#why-coherent-feedback-cannot-improve-the-order).
 
 ## Finite-shot sign decisions
 
