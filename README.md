@@ -19,6 +19,9 @@ F_{N,r}^\star(\theta)=\frac{Nc_r}{1-\theta^2}.
 
 For each integer $`r`$, one fixed input and a setting-conditioned reference measurement attain this simultaneously for every interior contrast. The resulting experiment is an observed erasure with probability $`1-c_r`$, followed on success by a Bernoulli sign of mean $`\theta`$.
 
+
+**[Learning the setting distribution](science/learning-rates.md)** — A single round of feedback from a label-only pilot matches the known-frequency call scale. At a common budget a blind fixed probe schedule can require a factor of order d more calls.
+
 ## Principal results
 
 | Question | Result | Read |

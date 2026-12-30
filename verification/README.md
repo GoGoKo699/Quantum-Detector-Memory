@@ -120,3 +120,6 @@ The analytical foundations are:
 - [Model](../science/model.md): retained-memory, delayed-label, and complete-record assumptions.
 
 The verifier concerns these mathematical detector models. It does not benchmark a physical device's gate noise, timing, detector imperfections beyond the specified visibility, or energetic costs.
+
+
+Run [the learning the setting distribution check](../verification/check_learning_rates.py) with `python3 -B verification/check_learning_rates.py` from the root. The example tests the formulas in [the derivation](../science/learning-rates.md).

@@ -111,3 +111,6 @@ Preserve these distinctions:
   instructions or assessment records. Anchor selection does not establish mastery.
 - Watrous supplies foundations, not the project-specific SLD or detector theorems.
   Primary research attribution remains necessary and is not a second textbook.
+
+
+**[Learning the setting distribution](science/learning-rates.md)** — A single round of feedback from a label-only pilot matches the known-frequency call scale. At a common budget a blind fixed probe schedule can require a factor of order d more calls.
