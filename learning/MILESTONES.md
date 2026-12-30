@@ -375,3 +375,6 @@ Each milestone specifies a question, an understanding target, earlier dependenci
 ## Reading the result as a whole
 
 After M12, the accessible input, output, memory and timing should form one precise experiment. After M30, the construction, exact information bounds and global statistical guarantee should form one connected explanation. The [verification guide](../verification/README.md) gives finite checks; their successful execution does not replace the written universal proofs or an external review.
+
+
+**Apply the final milestone.** Compare fifteen labels on two qubits when just one is rare. Explain why the label itself is useful even when its outcome is discarded. [Check the argument](../science/learning-rates.md).
