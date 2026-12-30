@@ -1,0 +1,102 @@
+name: Hosted mathematics (validation only)
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/capture_hosted_math.cjs'
+      - 'verification/hosted_math/check_rendered_math.py'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: >-
+      github.repository == 'GoGoKo699/Quantum-Detector-Memory' &&
+      !github.event.repository.private &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.base_ref == github.event.repository.default_branch &&
+      startsWith(github.head_ref, 'merlin/validation-') &&
+      github.event.pull_request.changed_files == 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CAPTURE_REVISION: 'd0d8a22086e7c619a7db73e104841673f0a1e314'
+      PROOF_PAGE: 'science/learning-rates.md'
+    steps:
+      - name: Check out validation helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: validation
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/hosted_math/capture_hosted_math.cjs
+            /verification/hosted_math/check_rendered_math.py
+          persist-credentials: false
+      - name: Check out exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Verify both checkouts and both helper digests
+        run: |
+          test "$(git -C checked-source rev-parse HEAD)" = "$CAPTURE_REVISION"
+          test "$(git -C validation rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          sha256sum --check --strict <<'DIGESTS'
+          9c9a00cab439b627199892efee6b2c7fa405b6ef9024ece494d6da0052967484  validation/verification/hosted_math/capture_hosted_math.cjs
+          edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  validation/verification/hosted_math/check_rendered_math.py
+          DIGESTS
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned capture runtime on stock runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Check pinned article sections with overlapping viewport screenshots
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          mkdir -p "$RUNNER_TEMP/detail"
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          const {RUNNER_TEMP,CAPTURE_REVISION,GITHUB_REPOSITORY}=process.env;
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              const files=["references/RELATED_WORK.md", "learning/MILESTONES.md"];
+              for(const w of [760,1440]){
+                for(const [i,file] of files.entries()){
+                  const page=await browser.newPage({viewport:{width:w,height:1100},reducedMotion:'reduce'});
+                  const url='https://github.com/'+GITHUB_REPOSITORY+'/blob/'+CAPTURE_REVISION+'/'+file;
+                  const res=await page.goto(url,{waitUntil:'domcontentloaded'});
+                  if(res.status()!==200||page.url()!==url)throw Error('Pinned URL mismatch');
+                  const article=page.locator('article.markdown-body').first();
+                  await article.waitFor({state:'visible'});
+                  await page.waitForTimeout(2500);
+                  const top=await article.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
+                  for (const offset of [-220,380,980,1580]) {
+                    await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),top+offset);
+                    await page.waitForTimeout(500);
+                    await page.screenshot({path:RUNNER_TEMP+'/detail/'+i+'-'+w+'-'+(offset+220)+'.png'});
+                  }
+                  await page.close();
+                }
+              }
+            } finally {await browser.close()}
+          })().catch(err=>{console.error(err);process.exitCode=1});
+          JS
+      - name: Keep the overlap views
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overlap-${{ env.CAPTURE_REVISION }}
+          path: ${{ runner.temp }}/detail
+          if-no-files-found: error
+          retention-days: 5
